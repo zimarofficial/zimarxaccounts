@@ -97,10 +97,25 @@ nav {
 .hero-recordings { display: inline-block; margin-top: 1rem; color: #d7c3fb; font-size: .85rem; text-underline-offset: .25em; }
 .hero-visual { position: relative; width: min(100%, 380px); justify-self: center; }
 .portrait-rings {
-  position: absolute; inset: -5% -7%; border: 1px solid #ae83ef73; border-radius: 40% 58% 45% 60%;
+  position: absolute; inset: -7% -9%; pointer-events: none;
   transform: rotate(-10deg); animation: rings-arrival 4.6s var(--ease-out) backwards;
 }
-.portrait-rings::after { content: ""; position: absolute; inset: -4%; border: 1px solid #ae83ef36; border-radius: inherit; }
+.portrait-orbit { position: absolute; inset: 0; border: 1px solid #bc91ff85; border-radius: 50%; }
+.portrait-orbit + .portrait-orbit { inset: -4%; border-color: #bc91ff47; }
+@supports (offset-path: ellipse(50% 50% at 50% 50%)) {
+  .portrait-orbit::after {
+    content: ""; position: absolute; inset: 0 auto auto 0; width: .5rem; height: .5rem; border-radius: 50%;
+    offset-path: ellipse(50% 50% at 50% 50%);
+    background: #e0c6ff; box-shadow: 0 0 .95rem .26rem #bd82ff;
+    animation: orbit-light 9s linear -2s infinite paused;
+  }
+  .portrait-orbit + .portrait-orbit::after {
+    width: .35rem; height: .35rem; background: #ffe0a5; box-shadow: 0 0 .75rem .2rem #e8a97a;
+    animation-duration: 13s; animation-delay: -6s; animation-direction: reverse;
+  }
+  .hero-gallery-playing .portrait-orbit::after { animation-play-state: running; }
+}
+@keyframes orbit-light { to { offset-distance: 100%; } }
 .hero-stats { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
 .hero-stats .stat {
   position: absolute; inset-inline-start: -2.1rem; top: 26%;
@@ -112,9 +127,29 @@ nav {
 .stat strong { display: block; color: var(--gold); font-size: 1.25rem; font-weight: 750; }
 .stat span { display: block; color: #f1eafc; font-size: .77rem; }
 .hero-teacher { position: relative; overflow: hidden; border: 1px solid #ae83ef4d; border-radius: 20px 20px 58px 20px; background: #1a1925; animation: portrait-arrival .95s var(--ease-out) .13s backwards; }
-.hero-teacher img { display: block; width: 100%; height: auto; aspect-ratio: 4/4.6; object-fit: cover; object-position: 50% 25%; }
+.hero-photos { position: relative; aspect-ratio: 4 / 4.6; }
+.hero-photos img {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 25%; opacity: 0;
+  visibility: hidden; transition: opacity .65s ease-in-out, visibility 0s linear .65s;
+}
+.hero-photos .is-current { opacity: 1; visibility: visible; transition-delay: 0s; }
+.hero-photos .hero-photo-white { object-position: 50% 6%; }
+.hero-photos .hero-photo-classroom { object-position: 50% 27%; }
 .hero-teacher figcaption { position: absolute; inset: auto 0 0; padding: 2rem 1.1rem 1rem; background: linear-gradient(transparent,#090b15ef); }
 .hero-teacher figcaption span { display: block; color: #d4c8ea; font-size: .78rem; }
+.hero-photo-controls {
+  position: absolute; top: .6rem; inset-inline-end: .6rem;
+  display: flex; align-items: center; gap: .22rem; padding: .22rem;
+  border: 1px solid #b58fe884; border-radius: .65rem; background: #1d172ced;
+}
+.hero-photo-controls button {
+  min-width: 2.2rem; min-height: 2.2rem; padding: .15rem .45rem; border: 0;
+  border-radius: .4rem; background: transparent; color: #fff; font-size: .8rem;
+}
+.hero-photo-controls button:is(:hover, :focus-visible) { background: #46336a; }
+.hero-photo-controls button[data-photo="prev"], .hero-photo-controls button[data-photo="next"] { font-size: 1.35rem; }
+.hero-photo-count { font-size: .75rem; white-space: nowrap; }
 
 .study-ticker { display: flex; align-items: stretch; border-block: 1px solid #bc9bee3b; background: #221930; color: #f1e8ff; }
 .study-ticker-window { flex: 1; min-width: 0; overflow: hidden; }

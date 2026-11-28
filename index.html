@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="Accounting With Zimar">
 <link rel="icon" type="image/jpeg" href="zimar-logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="website-theme.css?v=homepage-motion-2">
+<link rel="stylesheet" href="website-theme.css?v=hero-gallery-1">
 </head>
 <body>
 
@@ -66,11 +66,24 @@
       <a href="free-classes.html" class="hero-recordings">Watch free classes</a>
     </div>
     <div class="hero-visual">
-      <div class="portrait-rings" aria-hidden="true"></div>
+      <div class="portrait-rings" aria-hidden="true">
+        <span class="portrait-orbit"></span>
+        <span class="portrait-orbit"></span>
+      </div>
       <figure class="hero-teacher">
-        <img src="zimar-portrait.jpg" width="1086" height="1448" alt="Zimar, A/L Accounting lecturer" fetchpriority="high">
+        <div class="hero-photos">
+          <img class="is-current" src="zimar-portrait.jpg" width="1086" height="1448" alt="Zimar, A/L Accounting lecturer" fetchpriority="high">
+          <img class="hero-photo-white" src="zimar-hero-02.jpg" width="1024" height="1536" alt="Zimar in a white shirt" aria-hidden="true" decoding="async">
+          <img class="hero-photo-classroom" src="zimar-hero-03.jpg" width="1200" height="1600" alt="Zimar beside the classroom desk" aria-hidden="true" decoding="async">
+        </div>
         <figcaption><strong>Mohammedu Zimar</strong><span>Accounting Lecturer</span></figcaption>
       </figure>
+      <div class="hero-photo-controls" role="group" aria-label="Hero photos" hidden>
+        <button type="button" aria-label="Previous photo" data-photo="prev">‹</button>
+        <span class="hero-photo-count" aria-live="off" aria-atomic="true"></span>
+        <button type="button" aria-label="Next photo" data-photo="next">›</button>
+        <button type="button" aria-label="Pause photo slideshow" data-photo="pause">Pause</button>
+      </div>
       <ul class="hero-stats" aria-label="Class and channel statistics">
         <li class="stat"><strong>100+</strong><span>Class sessions</span></li>
         <li class="stat"><strong>950+</strong><span>YouTube subscribers</span></li>
@@ -344,7 +357,7 @@ function setupClassSlider() {
 setupClassSlider();
 
 </script>
-<script src="website-navigation.js?v=homepage-motion-2" defer></script>
+<script src="website-navigation.js?v=hero-gallery-1" defer></script>
 <script type="module" src="website-public.js?v=separate-pages-1"></script>
 </body>
 </html>
