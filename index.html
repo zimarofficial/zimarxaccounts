@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="Accounting With Zimar">
 <link rel="icon" type="image/jpeg" href="zimar-logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="website-theme.css?v=separate-pages-1">
+<link rel="stylesheet" href="website-theme.css?v=hero-poster-motion-1">
 </head>
 <body>
 
@@ -56,7 +56,7 @@
   <div class="hero-content">
     <div class="hero-text">
       <p class="hero-badge">Tamil medium · Grade 12 &amp; 13</p>
-      <h1 id="main-heading">Accounting <span>With Zimar</span></h1>
+      <h1 id="main-heading"><span>Accounting</span> <span>With Zimar</span></h1>
       <p class="hero-sub">A/L Accounting theory, paper practice and revision. Find your class schedule and watch free lessons here.</p>
       <div class="hero-btns">
         <a href="student-registration.html" class="btn-primary">Student Registration</a>
@@ -284,8 +284,7 @@ function setupClassSlider() {
   let paused = reducedMotion.matches;
   let hovering = false;
 
-  function show(index, direction = 'next') {
-    list.dataset.direction = direction;
+  function show(index) {
     position = (index + slides.length) % slides.length;
     slides.forEach((slide, i) => {
       slide.classList.toggle('active', i === position);
@@ -307,7 +306,7 @@ function setupClassSlider() {
     const action = event.target.closest('button')?.dataset.slide;
     if (!action) return;
     if (action === 'pause') paused = !paused;
-    else show(position + (action === 'next' ? 1 : -1), action);
+    else show(position + (action === 'next' ? 1 : -1));
     updateTimer();
   });
 
