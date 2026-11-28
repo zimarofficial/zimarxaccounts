@@ -149,22 +149,26 @@ function replaceFeedback(items) {
   show(selectedFeedbackBatch);
 }
 
-async function updateWebsiteContent() {
-  const [schedule, posters, motivation] = await Promise.all([
+async function updateClassSchedule() {
+  const [schedule, posters] = await Promise.all([
     getWebsiteItems("schedule").catch(() => null),
-    getWebsiteItems("posters").catch(() => null),
-    getWebsiteItems("motivation").catch(() => null)
+    getWebsiteItems("posters").catch(() => null)
   ]);
-  if (motivation) replaceMotivationVideos(motivation);
   if (schedule) replaceSchedule(schedule);
   if (posters?.length) replaceSlides(posters, true);
   else if (schedule) replaceSlides(schedule, false);
 }
 
-void getWebsiteItems("results").then(replaceResults).catch(() => {
-  document.getElementById("results-grid").textContent = "Results could not load. Refresh the page to try again.";
-});
-void getWebsiteItems("feedback").then(replaceFeedback).catch(() => {
-  document.getElementById("fb-grid").textContent = "Feedback could not load. Refresh the page to try again.";
-});
-void updateWebsiteContent();
+if (document.getElementById("results-grid")) {
+  void getWebsiteItems("results").then(replaceResults).catch(() => {
+    document.getElementById("results-grid").textContent = "Results could not load. Refresh the page to try again.";
+  });
+  void getWebsiteItems("feedback").then(replaceFeedback).catch(() => {
+    document.getElementById("fb-grid").textContent = "Feedback could not load. Refresh the page to try again.";
+  });
+  void updateClassSchedule();
+}
+
+if (document.getElementById("motivation-grid")) {
+  void getWebsiteItems("motivation").then(replaceMotivationVideos).catch(() => {});
+}
