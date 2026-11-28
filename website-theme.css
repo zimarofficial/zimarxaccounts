@@ -138,18 +138,6 @@ nav {
 .hero-photos .hero-photo-classroom { object-position: 50% 27%; }
 .hero-teacher figcaption { position: absolute; inset: auto 0 0; padding: 2rem 1.1rem 1rem; background: linear-gradient(transparent,#090b15ef); }
 .hero-teacher figcaption span { display: block; color: #d4c8ea; font-size: .78rem; }
-.hero-photo-controls {
-  position: absolute; top: .6rem; inset-inline-end: .6rem;
-  display: flex; align-items: center; gap: .22rem; padding: .22rem;
-  border: 1px solid #b58fe884; border-radius: .65rem; background: #1d172ced;
-}
-.hero-photo-controls button {
-  min-width: 2.2rem; min-height: 2.2rem; padding: .15rem .45rem; border: 0;
-  border-radius: .4rem; background: transparent; color: #fff; font-size: .8rem;
-}
-.hero-photo-controls button:is(:hover, :focus-visible) { background: #46336a; }
-.hero-photo-controls button[data-photo="prev"], .hero-photo-controls button[data-photo="next"] { font-size: 1.35rem; }
-.hero-photo-count { font-size: .75rem; white-space: nowrap; }
 
 .study-ticker { display: flex; align-items: stretch; border-block: 1px solid #bc9bee3b; background: #221930; color: #f1e8ff; }
 .study-ticker-window { flex: 1; min-width: 0; overflow: hidden; }

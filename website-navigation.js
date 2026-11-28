@@ -43,20 +43,22 @@ function setupScrollAnimations() {
   }
 }
 
-function setupStudyTicker() {
+async function setupHomepageMotion() {
   const ticker = document.querySelector('.study-ticker');
   if (!ticker) return;
 
   const button = ticker.querySelector('.ticker-toggle');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let paused = false;
+  let updateGallery = () => {};
 
   function updateTicker() {
     ticker.classList.toggle('ticker-ready', !reducedMotion.matches);
     ticker.classList.toggle('ticker-paused', paused);
     button.hidden = reducedMotion.matches;
     button.textContent = paused ? 'Play' : 'Pause';
-    button.setAttribute('aria-label', (paused ? 'Resume' : 'Pause') + ' scrolling class topics');
+    button.setAttribute('aria-label', (paused ? 'Resume' : 'Pause') + ' homepage animations');
+    updateGallery();
   }
 
   button.addEventListener('click', () => {
@@ -65,9 +67,7 @@ function setupStudyTicker() {
   });
   reducedMotion.addEventListener('change', updateTicker);
   updateTicker();
-}
 
-async function setupHeroGallery() {
   const gallery = document.querySelector('.hero-visual');
   if (!gallery) return;
 
@@ -78,69 +78,33 @@ async function setupHeroGallery() {
   const photos = [first, ...extras.filter((photo, index) => decoded[index].status === 'fulfilled')];
   if (photos.length < 2) return;
 
-  const controls = gallery.querySelector('.hero-photo-controls');
-  const count = controls.querySelector('.hero-photo-count');
-  const pauseButton = controls.querySelector('[data-photo="pause"]');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0;
-  let paused = reducedMotion.matches;
-  let pointerInside = false;
-  let explicitlyPlaying = false;
   let timer;
 
-  function show(index) {
-    active = (index + photos.length) % photos.length;
+  function showCurrentPhoto() {
     photos.forEach((photo, position) => {
       photo.classList.toggle('is-current', position === active);
       photo.setAttribute('aria-hidden', String(position !== active));
     });
-    count.textContent = (active + 1) + ' / ' + photos.length;
   }
 
-  function updateTimer() {
+  updateGallery = () => {
     clearTimeout(timer);
-    const interacting = pointerInside || controls.contains(document.activeElement);
-    const rotating = !paused && !document.hidden && (explicitlyPlaying || !interacting);
-    gallery.classList.toggle('hero-gallery-playing', !paused && !document.hidden);
-    count.setAttribute('aria-live', rotating ? 'off' : 'polite');
-    pauseButton.textContent = paused ? 'Play' : 'Pause';
-    pauseButton.setAttribute('aria-label', paused ? 'Play photo slideshow' : 'Pause photo slideshow');
-    if (rotating) {
+    const playing = !paused && !reducedMotion.matches && !document.hidden;
+    gallery.classList.toggle('hero-gallery-playing', playing);
+    if (playing) {
       timer = setTimeout(() => {
-        show(active + 1);
-        updateTimer();
+        active = (active + 1) % photos.length;
+        showCurrentPhoto();
+        updateGallery();
       }, 3000);
     }
-  }
+  };
 
-  controls.addEventListener('click', event => {
-    const action = event.target.closest('button')?.dataset.photo;
-    if (!action) return;
-    if (action === 'pause') {
-      paused = !paused;
-      explicitlyPlaying = !paused;
-    } else {
-      explicitlyPlaying = false;
-      show(active + (action === 'next' ? 1 : -1));
-    }
-    updateTimer();
-  });
-  controls.addEventListener('focusin', updateTimer);
-  controls.addEventListener('focusout', () => setTimeout(updateTimer));
-  gallery.addEventListener('pointerenter', event => {
-    pointerInside = event.pointerType === 'mouse';
-    if (pointerInside) explicitlyPlaying = false;
-    updateTimer();
-  });
-  gallery.addEventListener('pointerleave', () => { pointerInside = false; updateTimer(); });
-  document.addEventListener('visibilitychange', updateTimer);
-  reducedMotion.addEventListener('change', event => { paused = event.matches; updateTimer(); });
-
-  controls.hidden = false;
-  show(0);
-  updateTimer();
+  document.addEventListener('visibilitychange', updateGallery);
+  showCurrentPhoto();
+  updateGallery();
 }
 
 setupScrollAnimations();
-setupStudyTicker();
-void setupHeroGallery();
+void setupHomepageMotion();
