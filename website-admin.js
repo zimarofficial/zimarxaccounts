@@ -1,5 +1,5 @@
 import { app, db } from "./website-firebase.js";
-import { defaultSchedule, getWebsiteItems, saveWebsiteItem, safePosterImage, parseYouTubeLink } from "./website-content.js";
+import { defaultSchedule, getWebsiteItems, saveWebsiteItem, safePosterImage, parseYouTubeLink } from "./website-content.js?v=results-feedback";
 import {
   getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
@@ -52,8 +52,16 @@ function setupPanel(panel) {
   const isSchedule = panel === "schedule";
   const isPoster = panel === "posters";
   const isVideo = panel === "motivation";
-  const noun = isSchedule ? "class" : isPoster ? "poster" : "video";
-  const names = isSchedule ? ["title", "day", "time", "note"] : isVideo ? ["title", "caption"] : ["title"];
+  const isResult = panel === "results";
+  const isFeedback = panel === "feedback";
+  const settings = {
+    schedule: ["class", ["title", "day", "time", "note"]],
+    posters: ["poster", ["title"]],
+    motivation: ["video", ["title", "caption"]],
+    results: ["result", ["title", "batch", "grade", "score", "rank", "district"]],
+    feedback: ["feedback", ["title", "batch", "stars", "comment"]]
+  };
+  const [noun, names] = settings[panel];
   let items = [];
   let editing;
   let busy = false;
@@ -73,7 +81,8 @@ function setupPanel(panel) {
 
   function renderList() {
     list.replaceChildren();
-    for (const item of items) {
+    const ordered = isResult || isFeedback ? [...items].sort((a, b) => b.batch.localeCompare(a.batch)) : items;
+    for (const item of ordered) {
       const row = document.createElement("li");
       if (isPoster) {
         const thumb = new Image();
@@ -82,7 +91,10 @@ function setupPanel(panel) {
         row.append(thumb);
       }
       const label = document.createElement("span");
-      label.textContent = isSchedule ? [item.title, item.day, item.time, item.note].filter(Boolean).join(" · ") : item.title;
+      const details = isSchedule ? [item.day, item.time, item.note]
+        : isResult ? [item.batch, item.grade]
+        : isFeedback ? [item.batch, item.stars + " stars"] : [];
+      label.textContent = [item.title, ...details].filter(Boolean).join(" · ");
       row.append(label);
       for (const action of ["edit", "delete"]) {
         const button = document.createElement("button");
@@ -106,7 +118,7 @@ function setupPanel(panel) {
     try {
       const data = buildFields ? await buildFields() : null;
       if (version !== sessionVersion) return;
-      const nextItems = await saveWebsiteItem(panel, previous?.id ?? crypto.randomUUID(), data, previous);
+      const nextItems = await saveWebsiteItem(panel, previous?.id ?? crypto.randomUUID(), data, previous, items);
       if (version !== sessionVersion) return;
       items = nextItems;
       clearForm();
@@ -159,6 +171,19 @@ function setupPanel(panel) {
         return;
       }
     }
+    if ((isResult || isFeedback) && !/^20[0-9]{2}$/.test(data.batch)) {
+      message.textContent = "Enter a four-digit batch year, such as 2026.";
+      return;
+    }
+    if (isResult && (!data.grade || !/^(-?[0-9]{1,2}([.][0-9]{1,6})?)?$/.test(data.score)
+      || !/^([1-9][0-9]{0,5})?$/.test(data.rank))) {
+      message.textContent = "Choose a grade and check the optional Z-Score and district rank.";
+      return;
+    }
+    if (isFeedback && !data.comment) {
+      message.textContent = "Enter the student's feedback.";
+      return;
+    }
     const file = isPoster ? form.elements.namedItem("image").files[0] : null;
     const previous = editing;
     if (isPoster && !file && !previous) {
@@ -191,9 +216,7 @@ function setupPanel(panel) {
   };
 }
 
-const loadSchedule = setupPanel("schedule");
-const loadPosters = setupPanel("posters");
-const loadMotivation = setupPanel("motivation");
+const loadPanels = ["schedule", "posters", "motivation", "results", "feedback"].map(setupPanel);
 
 onAuthStateChanged(auth, async user => {
   const version = ++sessionVersion;
@@ -202,9 +225,7 @@ onAuthStateChanged(auth, async user => {
   signOutButton.hidden = !user;
   login.hidden = Boolean(user);
   status.textContent = user ? "Checking admin access…" : "";
-  void loadSchedule(false, version);
-  void loadPosters(false, version);
-  void loadMotivation(false, version);
+  loadPanels.forEach(load => { void load(false, version); });
   if (!user) return;
 
   try {
@@ -217,7 +238,7 @@ onAuthStateChanged(auth, async user => {
     activeUid = user.uid;
     editor.hidden = false;
     status.textContent = "";
-    await Promise.all([loadSchedule(true, version), loadPosters(true, version), loadMotivation(true, version)]);
+    await Promise.all(loadPanels.map(load => load(true, version)));
   } catch {
     if (version === sessionVersion) status.textContent = "Could not check your account. Refresh the page and try again.";
   }

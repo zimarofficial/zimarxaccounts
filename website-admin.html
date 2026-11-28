@@ -72,8 +72,42 @@
           </fieldset>
         </form>
       </section>
+      <section class="panel" aria-labelledby="results-title">
+        <h2 id="results-title">Batch results</h2>
+        <p>Use the student name you want to display publicly. Results are grouped by batch.</p>
+        <ul id="results-list" class="item-list"></ul>
+        <p id="results-message" role="status"></p>
+        <form id="results-form" method="post">
+          <fieldset disabled>
+            <legend>Add or edit a result</legend>
+            <label>Student display name <input name="title" type="text" maxlength="100" required></label>
+            <label>Batch year <input name="batch" type="text" inputmode="numeric" pattern="20[0-9]{2}" maxlength="4" placeholder="2026" required></label>
+            <div class="form-field"><label for="result-grade">Grade</label><select id="result-grade" name="grade" required><option value="">Choose a grade</option><option>A</option><option>B</option><option>C</option><option>S</option><option>F</option></select></div>
+            <label>Z-Score (optional) <input name="score" type="text" inputmode="decimal" maxlength="10" placeholder="1.6491"></label>
+            <label>District rank (optional) <input name="rank" type="text" inputmode="numeric" maxlength="6" placeholder="56"></label>
+            <label>District (optional) <input name="district" type="text" maxlength="50"></label>
+            <div class="actions"><button type="submit" class="primary">Add result</button><button type="button" data-cancel hidden>Cancel edit</button></div>
+          </fieldset>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="feedback-title">
+        <h2 id="feedback-title">Student feedback</h2>
+        <p>Publish the student’s feedback and choose the display name and batch.</p>
+        <ul id="feedback-list" class="item-list"></ul>
+        <p id="feedback-message" role="status"></p>
+        <form id="feedback-form" method="post">
+          <fieldset disabled>
+            <legend>Add or edit feedback</legend>
+            <label>Student display name <input name="title" type="text" maxlength="100" required></label>
+            <label>Batch year <input name="batch" type="text" inputmode="numeric" pattern="20[0-9]{2}" maxlength="4" placeholder="2027" required></label>
+            <div class="form-field"><label for="feedback-stars">Stars</label><select id="feedback-stars" name="stars" required><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></div>
+            <label>Feedback <textarea name="comment" rows="4" maxlength="1200" required></textarea></label>
+            <div class="actions"><button type="submit" class="primary">Add feedback</button><button type="button" data-cancel hidden>Cancel edit</button></div>
+          </fieldset>
+        </form>
+      </section>
     </div>
   </main>
-  <script type="module" src="website-admin.js"></script>
+  <script type="module" src="website-admin.js?v=results-feedback"></script>
 </body>
 </html>

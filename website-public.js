@@ -1,4 +1,4 @@
-import { getWebsiteItems, safePosterImage } from "./website-content.js";
+import { getWebsiteItems, safePosterImage } from "./website-content.js?v=results-feedback";
 
 function textElement(tag, className, value) {
   const node = document.createElement(tag);
@@ -72,6 +72,83 @@ function replaceMotivationVideos(items) {
   section.hidden = !items.length;
 }
 
+function replaceResults(items) {
+  const root = document.getElementById("results-grid");
+  root.replaceChildren();
+  if (!items.length) {
+    root.append(textElement("p", "", "Results will be published here."));
+    return;
+  }
+
+  const batches = [...new Set(items.map(item => item.batch))].sort().reverse();
+  for (const batch of batches) {
+    const group = document.createElement("section");
+    group.className = "results-batch";
+    group.append(textElement("h3", "", batch + " Batch Results"));
+    const cards = textElement("div", "ach-grid", "");
+    const results = items.filter(item => item.batch === batch)
+      .sort((a, b) => (Number(a.rank) || Infinity) - (Number(b.rank) || Infinity));
+    for (const item of results) {
+      const card = textElement("article", "ach-card", "");
+      card.append(textElement("h4", "ach-name", item.title), textElement("p", "ach-result", "Result: " + item.grade));
+      for (const [label, value] of [["Z-Score", item.score], ["District Rank", item.rank && "#" + item.rank], ["District", item.district]]) {
+        if (!value) continue;
+        const row = textElement("div", "ach-row", "");
+        row.append(textElement("span", "label", label), textElement("span", "val", value));
+        card.append(row);
+      }
+      cards.append(card);
+    }
+    group.append(cards);
+    root.append(group);
+  }
+}
+
+let selectedFeedbackBatch = "all";
+
+function replaceFeedback(items) {
+  const filters = document.getElementById("feedback-filters");
+  const grid = document.getElementById("fb-grid");
+  const batches = [...new Set(items.map(item => item.batch))].sort().reverse();
+  if (!batches.includes(selectedFeedbackBatch)) selectedFeedbackBatch = "all";
+  filters.replaceChildren();
+  grid.replaceChildren();
+  if (!items.length) {
+    grid.append(textElement("p", "", "Student feedback will be published here."));
+    return;
+  }
+
+  function show(batch) {
+    selectedFeedbackBatch = batch;
+    for (const button of filters.querySelectorAll("button")) {
+      const active = button.dataset.batch === batch;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    }
+    grid.replaceChildren();
+    for (const item of items.filter(item => batch === "all" || item.batch === batch)) {
+      const card = textElement("article", "fb-card", "");
+      const stars = textElement("p", "fb-stars", "★".repeat(Number(item.stars)));
+      stars.setAttribute("role", "img");
+      stars.setAttribute("aria-label", item.stars + " out of 5 stars");
+      const attribution = textElement("div", "fb-footer", "");
+      attribution.append(textElement("span", "fb-name", item.title),
+        textElement("span", "fb-batch", item.batch + " Batch"));
+      card.append(stars, textElement("blockquote", "fb-comment", item.comment), attribution);
+      grid.append(card);
+    }
+  }
+
+  for (const batch of ["all", ...batches]) {
+    const button = textElement("button", "fb-filter", batch === "all" ? "All" : batch + " Batch");
+    button.type = "button";
+    button.dataset.batch = batch;
+    button.addEventListener("click", () => show(batch));
+    filters.append(button);
+  }
+  show(selectedFeedbackBatch);
+}
+
 async function updateWebsiteContent() {
   const [schedule, posters, motivation] = await Promise.all([
     getWebsiteItems("schedule").catch(() => null),
@@ -84,4 +161,10 @@ async function updateWebsiteContent() {
   else if (schedule) replaceSlides(schedule, false);
 }
 
+void getWebsiteItems("results").then(replaceResults).catch(() => {
+  document.getElementById("results-grid").textContent = "Results could not load. Refresh the page to try again.";
+});
+void getWebsiteItems("feedback").then(replaceFeedback).catch(() => {
+  document.getElementById("fb-grid").textContent = "Feedback could not load. Refresh the page to try again.";
+});
 void updateWebsiteContent();

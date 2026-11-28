@@ -19,9 +19,9 @@ main { max-width: 1032px; margin: auto; padding: 1rem; }
 #login form, fieldset { display: grid; gap: .65rem; margin-top: 1rem; }
 fieldset { min-inline-size: 0; padding: .8rem; border: 1px solid #e7deef; border-radius: .65rem; }
 legend { font-weight: 650; padding-inline: .35rem; }
-label { display: grid; gap: .3rem; font-size: .92rem; }
-input, textarea, button { font: inherit; }
-input, textarea { min-width: 0; width: 100%; border: 1px solid #d6c8e2; border-radius: .45rem; background: #fff; padding: .55rem; }
+label, .form-field { display: grid; gap: .3rem; font-size: .92rem; }
+input, select, textarea, button { font: inherit; }
+input, select, textarea { min-width: 0; width: 100%; border: 1px solid #d6c8e2; border-radius: .45rem; background: #fff; padding: .55rem; }
 button { padding: .5rem .75rem; border: 1px solid #decee9; border-radius: .45rem; cursor: pointer; color: #4e218f; background: #f9f6ff; }
 button:disabled { opacity: .6; cursor: default; }
 button.primary { background: #5d2cb5; color: white; border-color: #5d2cb5; }
@@ -35,3 +35,5 @@ button[data-action="delete"] { color: #8f2450; }
 @media (max-width: 710px) { #editor { grid-template-columns: 1fr; } }
 
 textarea { resize: vertical; }
+
+#results-list, #feedback-list { max-height: 20rem; overflow-y: auto; }

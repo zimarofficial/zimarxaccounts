@@ -1,5 +1,6 @@
 import { db } from "./website-firebase.js";
-import { doc, getDocFromServer, runTransaction } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import { initialResults, initialFeedback } from "./website-legacy-content.js";
+import { collection, doc, getDocFromServer, getDocsFromServer, runTransaction } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 export const defaultSchedule = [
   {id: "theory", title: "2027 Theory Class", day: "Saturday & Sunday", time: "8:00 PM – 10:00 PM", note: ""},
@@ -53,11 +54,62 @@ function readItems(snapshot, panel) {
   });
 }
 
+const entryCollections = { results: "websiteResults", feedback: "websiteFeedback" };
+
+function defaultEntries(panel) {
+  return panel === "results" ? initialResults : initialFeedback;
+}
+
+function validPublicEntry(item, panel) {
+  if (typeof item?.title !== "string" || typeof item.batch !== "string" || !/^20[0-9]{2}$/.test(item.batch)) return false;
+  return panel === "results" ? ["A", "B", "C", "S", "F"].includes(item.grade)
+    && ["score", "rank", "district"].every(key => typeof item[key] === "string")
+    : typeof item.stars === "string" && /^[1-5]$/.test(item.stars) && typeof item.comment === "string";
+}
+
+async function getPublicEntries(panel) {
+  const entries = new Map(defaultEntries(panel).map(entry => [entry.id, entry]));
+  const snapshots = await getDocsFromServer(collection(db, entryCollections[panel]));
+  for (const snapshot of snapshots.docs) {
+    const item = snapshot.data();
+    if (item.hidden === true) entries.delete(snapshot.id);
+    else if (validPublicEntry(item, panel)) entries.set(snapshot.id, { ...item, id: snapshot.id });
+  }
+  return [...entries.values()];
+}
+
+function checkConcurrentChange(current, previous) {
+  if (previous && (!current || Object.keys(previous).some(key => previous[key] !== current[key]))) {
+    throw new Error("This item changed in another tab. Refresh this page and try again.");
+  }
+  if (!previous && current) throw new Error("This item already exists. Refresh this page.");
+}
+
+async function savePublicEntry(panel, id, fields, previous, currentItems) {
+  const ref = doc(db, entryCollections[panel], id);
+  const original = defaultEntries(panel).find(item => item.id === id);
+  await runTransaction(db, async transaction => {
+    const snapshot = await transaction.get(ref);
+    const stored = snapshot.exists() ? snapshot.data() : null;
+    const current = stored ? (stored.hidden ? null : { ...stored, id }) : original;
+    checkConcurrentChange(current, previous);
+    if (fields) transaction.set(ref, fields);
+    else if (original) transaction.set(ref, { hidden: true });
+    else transaction.delete(ref);
+  });
+
+  if (!fields) return currentItems.filter(item => item.id !== id);
+  if (previous) return currentItems.map(item => item.id === id ? { id, ...fields } : item);
+  return [{ id, ...fields }, ...currentItems];
+}
+
 export async function getWebsiteItems(panel) {
+  if (entryCollections[panel]) return getPublicEntries(panel);
   return readItems(await getDocFromServer(doc(db, "websiteContent", panel)), panel);
 }
 
-export function saveWebsiteItem(panel, id, fields, previous) {
+export function saveWebsiteItem(panel, id, fields, previous, currentItems) {
+  if (entryCollections[panel]) return savePublicEntry(panel, id, fields, previous, currentItems);
   const ref = doc(db, "websiteContent", panel);
   return runTransaction(db, async transaction => {
     const existing = readItems(await transaction.get(ref), panel);
