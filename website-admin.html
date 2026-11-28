@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Admin | Accounting With Zimar</title>
+  <link rel="icon" href="zimar-logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="website-admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <img src="zimar-logo.jpg" alt="" width="48" height="48">
+    <div><h1>Website Admin</h1><p>Accounting With Zimar</p></div>
+    <a href="./">View website</a>
+    <button type="button" id="sign-out" hidden>Sign out</button>
+  </header>
+  <main>
+    <p id="auth-status" role="status">Connecting to Firebase…</p>
+    <section id="login" class="panel" hidden>
+      <h2>Admin sign-in</h2>
+      <p>Use your LMS administrator account.</p>
+      <form id="login-form" method="post">
+        <label>Email <input name="email" type="email" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">Sign in</button>
+      </form>
+    </section>
+    <div id="editor" hidden>
+      <section class="panel" aria-labelledby="schedule-title">
+        <h2 id="schedule-title">Class schedule</h2>
+        <p>Changes appear on the website when visitors refresh it.</p>
+        <ul id="schedule-list" class="item-list"></ul>
+        <p id="schedule-message" role="status"></p>
+        <form id="schedule-form">
+          <fieldset disabled>
+            <legend>Add or edit a class</legend>
+            <label>Class title <input name="title" type="text" maxlength="70" placeholder="2027 Theory Class" required></label>
+            <label>Day <input name="day" type="text" maxlength="60" placeholder="Saturday &amp; Sunday" required></label>
+            <label>Time <input name="time" type="text" maxlength="55" placeholder="8:00 PM – 10:00 PM" required></label>
+            <label>Note (optional) <input name="note" type="text" maxlength="40" placeholder="Optional"></label>
+            <div class="actions"><button type="submit" class="primary">Add class</button><button type="button" data-cancel hidden>Cancel edit</button></div>
+          </fieldset>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="posters-title">
+        <h2 id="posters-title">Homepage posters</h2>
+        <p>Upload up to five posters. Schedule cards appear when no posters are uploaded.</p>
+        <ul id="posters-list" class="item-list"></ul>
+        <p id="posters-message" role="status"></p>
+        <form id="posters-form">
+          <fieldset disabled>
+            <legend>Add or edit a poster</legend>
+            <label>Poster title <input name="title" type="text" maxlength="90" required></label>
+            <label>Poster image <input name="image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="poster-file-help"></label>
+            <small id="poster-file-help">JPG, PNG or WebP up to 10 MB. Images are resized for the website.</small>
+            <div class="actions"><button type="submit" class="primary">Add poster</button><button type="button" data-cancel hidden>Cancel edit</button></div>
+          </fieldset>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="motivation-title">
+        <h2 id="motivation-title">Motivation videos</h2>
+        <p>Add up to eight videos. Each video appears with its caption on the homepage.</p>
+        <ul id="motivation-list" class="item-list"></ul>
+        <p id="motivation-message" role="status"></p>
+        <form id="motivation-form">
+          <fieldset disabled>
+            <legend>Add or edit a video</legend>
+            <label>Video title <input name="title" type="text" maxlength="100" required></label>
+            <label>YouTube video link <input name="videoUrl" type="url" maxlength="500" placeholder="https://youtu.be/…" required></label>
+            <label>Caption <textarea name="caption" rows="4" maxlength="500" required></textarea></label>
+            <div class="actions"><button type="submit" class="primary">Add video</button><button type="button" data-cancel hidden>Cancel edit</button></div>
+          </fieldset>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="website-admin.js"></script>
+</body>
+</html>

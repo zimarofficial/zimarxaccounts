@@ -1,0 +1,37 @@
+:root { color-scheme: light; font-family: Inter, system-ui, sans-serif; color: #251a36; background: #f9f6ff; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+.admin-header { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; padding: 1rem max(1rem, calc((100% - 1000px) / 2)); background: #fff; border-bottom: 1px solid #e7deef; }
+.admin-header img { object-fit: contain; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.1rem; }
+h2 { font-size: 1.25rem; }
+.admin-header p, .panel > p, small { color: #61536d; }
+.admin-header a { margin-left: auto; color: #4e218f; }
+main { max-width: 1032px; margin: auto; padding: 1rem; }
+#auth-status { margin-bottom: 1rem; }
+#auth-status:empty, .panel p:empty { display: none; }
+#editor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.panel { background: white; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid #e7deef; border-radius: .9rem; }
+.panel > p { margin-top: .55rem; }
+#login { max-width: 440px; margin: 2rem auto; }
+#login form, fieldset { display: grid; gap: .65rem; margin-top: 1rem; }
+fieldset { min-inline-size: 0; padding: .8rem; border: 1px solid #e7deef; border-radius: .65rem; }
+legend { font-weight: 650; padding-inline: .35rem; }
+label { display: grid; gap: .3rem; font-size: .92rem; }
+input, textarea, button { font: inherit; }
+input, textarea { min-width: 0; width: 100%; border: 1px solid #d6c8e2; border-radius: .45rem; background: #fff; padding: .55rem; }
+button { padding: .5rem .75rem; border: 1px solid #decee9; border-radius: .45rem; cursor: pointer; color: #4e218f; background: #f9f6ff; }
+button:disabled { opacity: .6; cursor: default; }
+button.primary { background: #5d2cb5; color: white; border-color: #5d2cb5; }
+button[data-action="delete"] { color: #8f2450; }
+:focus-visible { outline: 2px solid #6734bc; outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.item-list { padding: 0; list-style: none; }
+.item-list li { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; padding-block: .65rem; border-bottom: 1px solid #eee6f4; }
+.item-list li > span { flex: 1 1 10rem; overflow-wrap: anywhere; }
+.item-list img { width: 52px; height: 52px; object-fit: contain; background: #f8f4ff; border-radius: .35rem; }
+@media (max-width: 710px) { #editor { grid-template-columns: 1fr; } }
+
+textarea { resize: vertical; }
