@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="Accounting With Zimar">
 <link rel="icon" type="image/jpeg" href="zimar-logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="website-theme.css?v=hero-gallery-2">
+<link rel="stylesheet" href="website-theme.css?v=class-slideshow-1">
 </head>
 <body>
 
@@ -127,7 +127,6 @@
         <div class="slider-actions">
           <button type="button" data-slide="prev">Previous</button>
           <button type="button" data-slide="next">Next</button>
-          <button type="button" data-slide="pause">Pause</button>
         </div>
         <span class="slider-status" aria-live="off">1 of 3 · Theory Class</span>
       </div>
@@ -297,11 +296,9 @@ function setupClassSlider() {
   let slides = Array.from(list.querySelectorAll('.class-slide'));
   const controls = slider.querySelector('.slider-controls');
   const status = controls.querySelector('.slider-status');
-  const pause = controls.querySelector('[data-slide="pause"]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let position = 0;
   let timer;
-  let paused = reducedMotion.matches;
   let hovering = false;
 
   function show(index) {
@@ -316,17 +313,15 @@ function setupClassSlider() {
 
   function updateTimer() {
     clearInterval(timer);
-    const rotating = slides.length > 1 && !paused && !hovering && !slider.contains(document.activeElement) && !document.hidden;
+    const rotating = slides.length > 1 && !reducedMotion.matches && !hovering && !slider.contains(document.activeElement) && !document.hidden;
     status.setAttribute('aria-live', rotating ? 'off' : 'polite');
-    pause.textContent = paused ? 'Play' : 'Pause';
-    if (rotating) timer = setInterval(() => show(position + 1), 6000);
+    if (rotating) timer = setInterval(() => show(position + 1), 3000);
   }
 
   controls.addEventListener('click', event => {
     const action = event.target.closest('button')?.dataset.slide;
     if (!action) return;
-    if (action === 'pause') paused = !paused;
-    else show(position + (action === 'next' ? 1 : -1));
+    show(position + (action === 'next' ? 1 : -1));
     updateTimer();
   });
 
@@ -335,7 +330,7 @@ function setupClassSlider() {
   slider.addEventListener('focusin', updateTimer);
   slider.addEventListener('focusout', () => setTimeout(updateTimer, 0));
   document.addEventListener('visibilitychange', updateTimer);
-  reducedMotion.addEventListener('change', event => { paused = event.matches; updateTimer(); });
+  reducedMotion.addEventListener('change', updateTimer);
   function refreshSlides() {
     slides = Array.from(list.querySelectorAll('.class-slide'));
     slider.hidden = slides.length === 0;
@@ -352,6 +347,6 @@ setupClassSlider();
 
 </script>
 <script src="website-navigation.js?v=hero-gallery-2" defer></script>
-<script type="module" src="website-public.js?v=separate-pages-1"></script>
+<script type="module" src="website-public.js?v=class-slideshow-1"></script>
 </body>
 </html>

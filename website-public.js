@@ -20,25 +20,25 @@ function replaceSchedule(items) {
   }
 }
 
-function replaceSlides(items, posters) {
+function replaceSlides(schedule, posters) {
   const list = document.querySelector(".class-slides");
-  list.replaceChildren();
-  for (const [index, item] of items.entries()) {
-    const slide = textElement("li", "class-slide" + (index === 0 ? " active" : ""), "");
-    slide.setAttribute("aria-hidden", String(index !== 0));
-    if (posters && safePosterImage(item.image)) {
-      slide.classList.add("uploaded-poster");
-      const image = new Image();
-      image.src = item.image;
-      image.alt = "";
-      slide.append(image, textElement("h2", "", item.title));
-    } else {
-      slide.append(textElement("h2", "", item.title), textElement("p", "poster-day", item.day),
-        textElement("p", "poster-time", item.time));
-      if (item.note) slide.append(textElement("p", "poster-kicker", item.note));
-    }
-    list.append(slide);
-  }
+  const scheduleSlides = schedule === null ? [...list.children] : schedule.map(item => {
+    const slide = textElement("li", "class-slide", "");
+    if (item.note) slide.append(textElement("p", "poster-kicker", item.note));
+    slide.append(textElement("h2", "", item.title), textElement("p", "poster-day", item.day),
+      textElement("p", "poster-time", item.time));
+    return slide;
+  });
+  const posterSlides = posters.filter(item => safePosterImage(item.image)).map(item => {
+    const slide = textElement("li", "class-slide uploaded-poster", "");
+    const image = new Image();
+    image.src = item.image;
+    image.alt = "";
+    slide.append(image, textElement("h2", "", item.title));
+    return slide;
+  });
+
+  list.replaceChildren(...posterSlides, ...scheduleSlides);
   list.dispatchEvent(new Event("class-slides-updated"));
 }
 
@@ -155,8 +155,7 @@ async function updateClassSchedule() {
     getWebsiteItems("posters").catch(() => null)
   ]);
   if (schedule) replaceSchedule(schedule);
-  if (posters?.length) replaceSlides(posters, true);
-  else if (schedule) replaceSlides(schedule, false);
+  if (posters?.length || schedule) replaceSlides(schedule, posters ?? []);
 }
 
 if (document.getElementById("results-grid")) {

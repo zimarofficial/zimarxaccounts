@@ -187,6 +187,7 @@ main > section:not(.hero) { padding: clamp(2.8rem, 6vw, 5rem) max(1.15rem, calc(
   z-index: 1; opacity: 1; visibility: visible; pointer-events: auto;
   transition-delay: 0s;
 }
+.class-slide:not(.uploaded-poster) { display: flex; flex-direction: column; justify-content: center; }
 .class-slide.paper { background: linear-gradient(135deg,#26344c,#182132); border-color: #536382; }
 .class-slide.revision { background: linear-gradient(135deg,#503146,#3b2139); border-color: #84627e; }
 .class-slide h2 { margin: .5rem 0 .75rem; font-size: clamp(1.4rem, 3.5vw, 2.5rem); line-height: 1.12; overflow-wrap: anywhere; }
