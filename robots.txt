@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://learnwithzimar.edu.lk/sitemap.xml
