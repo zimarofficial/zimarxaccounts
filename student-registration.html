@@ -6,7 +6,7 @@
 <title>Tamil Medium A/L Accounting Class Registration | Accounting With Zimar</title>
 <link rel="icon" type="image/jpeg" href="zimar-logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="website-theme.css?v=separate-pages-1">
+<link rel="stylesheet" href="website-theme.css?v=announcements-1">
 <meta name="description" content="Register for Tamil-medium A/L Accounting classes with Zimar in Sri Lanka. Submit your student registration through WhatsApp.">
 <link rel="canonical" href="https://learnwithzimar.edu.lk/student-registration.html">
 <meta property="og:site_name" content="Accounting With Zimar">
@@ -32,6 +32,7 @@
   </a>
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
+    <li><a href="announcements.html">Announcements</a></li>
     <li><a href="student-registration.html" aria-current="page">Student Registration</a></li>
     <li><a href="syllabus.html">Syllabus</a></li>
     <li><a href="index.html#classes2">Classes</a></li>
@@ -51,6 +52,7 @@
   <a href="https://lms.learnwithzimar.edu.lk/" class="btn-join student-login">Student Login</a>
   <button class="mobile-close" type="button" aria-label="Close navigation" onclick="toggleMenu()">✕</button>
   <a href="index.html">Home</a>
+  <a href="announcements.html">Announcements</a>
   <a href="student-registration.html" aria-current="page">Student Registration</a>
   <a href="syllabus.html">Syllabus</a>
   <a href="index.html#classes2">Classes</a>
@@ -67,29 +69,11 @@
   <div class="content-width registration-layout">
     <div>
       <h1 id="registration-heading" class="section-title">Student Registration</h1>
-      <p class="section-sub" id="registration-instructions">Fill in all seven fields. When WhatsApp opens, check your details and tap Send to submit them to Zimar.</p>
+      <p class="section-sub" id="registration-instructions">Fill in the required fields. When WhatsApp opens, review the information you’re sharing with Zimar, then tap Send.</p>
     </div>
     <form id="student-registration" class="registration-form" method="post" aria-describedby="registration-instructions">
-      <div class="form-row">
-        <div class="form-group"><label for="student-name">Student name</label><input id="student-name" name="studentName" autocomplete="name" maxlength="100" required></div>
-        <div class="form-group"><label for="student-batch">Batch</label><input id="student-batch" name="batch" inputmode="numeric" pattern="2[0-9]{3}" maxlength="4" placeholder="e.g. 2028" title="Enter your A/L exam year as four digits" required></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label for="student-town">Home town</label><input id="student-town" name="town" autocomplete="address-level2" maxlength="100" required></div>
-        <div class="form-group"><label for="student-email">Email</label><input id="student-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label for="student-phone">Phone number</label><input id="student-phone" name="phone" type="tel" autocomplete="tel" maxlength="25" required></div>
-        <div class="form-group"><label for="student-whatsapp">WhatsApp number</label><input id="student-whatsapp" name="whatsapp" type="tel" maxlength="25" required></div>
-      </div>
-      <div class="form-group">
-        <label for="student-candidate">School or private candidate</label>
-        <select id="student-candidate" name="candidate" required>
-          <option value="">Select candidate type</option>
-          <option>School candidate</option>
-          <option>Private candidate</option>
-        </select>
-      </div>
+      <p id="student-registration-status" role="status">Loading registration form…</p>
+      <div id="student-registration-fields"></div>
       <button class="btn-submit" type="submit" disabled>Send registration via WhatsApp</button>
       <noscript><p><a href="https://wa.me/94767273183">Message Zimar on WhatsApp to register.</a></p></noscript>
     </form>
@@ -106,7 +90,7 @@
 </footer>
 
 <a href="https://wa.me/94767273183" class="float-wa" aria-label="Chat with Zimar on WhatsApp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-<script src="website-navigation.js" defer></script>
-<script src="website-registration.js" defer></script>
+<script src="website-navigation.js?v=announcements-1" defer></script>
+<script type="module" src="website-registration.js?v=form-editor-1"></script>
 </body>
 </html>

@@ -148,9 +148,6 @@ nav {
 .ticker-ready .study-ticker-track { display: flex; width: max-content; animation: ticker-move 27s linear infinite; }
 .ticker-ready ul { min-width: 100vw; flex-wrap: nowrap; justify-content: space-around; white-space: nowrap; }
 .ticker-ready .study-ticker-copy { display: flex; }
-.ticker-paused .study-ticker-track { animation-play-state: paused; }
-.ticker-toggle { flex: 0 0 auto; padding: 0 .8rem; border: 0; border-inline-start: 1px solid #bc9bee3b; background: #312347; color: #fff; font-size: .8rem; }
-.ticker-toggle:focus-visible { outline-offset: -4px; }
 
 main > section:not(.hero) { padding: clamp(2.8rem, 6vw, 5rem) max(1.15rem, calc((100% - var(--width)) / 2)); }
 .content-width { max-width: var(--width); margin: auto; }
@@ -331,3 +328,15 @@ footer { padding: 1.5rem max(1.15rem, calc((100% - var(--width)) / 2)); display:
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.public-announcements-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 1rem; align-items: start; }
+.public-announcement { display: grid; gap: .65rem; min-width: 0; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; padding: clamp(.8rem, 2vw, 1.3rem); }
+.public-announcement :is(h2, h3, p) { margin: 0; overflow-wrap: anywhere; }
+.public-announcement h2 { font-size: 1.15rem; }
+.public-announcement img { display: block; width: 100%; height: auto; max-height: min(80vh, 850px); object-fit: contain; background: #f7f2fd; border-radius: .55rem; }
+.public-announcement .announcement-note { white-space: pre-wrap; }
+#public-timetable { padding-top: 0; }
+#student-registration-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: .85rem; }
+#student-registration-fields .form-group:has(textarea) { grid-column: 1 / -1; }
+#student-registration-fields textarea { min-height: 5rem; font: inherit; }
+#student-registration-status:empty, #public-announcements-status:empty { display: none; }

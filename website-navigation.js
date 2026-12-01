@@ -47,24 +47,14 @@ async function setupHomepageMotion() {
   const ticker = document.querySelector('.study-ticker');
   if (!ticker) return;
 
-  const button = ticker.querySelector('.ticker-toggle');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = false;
   let updateGallery = () => {};
 
   function updateTicker() {
     ticker.classList.toggle('ticker-ready', !reducedMotion.matches);
-    ticker.classList.toggle('ticker-paused', paused);
-    button.hidden = reducedMotion.matches;
-    button.textContent = paused ? 'Play' : 'Pause';
-    button.setAttribute('aria-label', (paused ? 'Resume' : 'Pause') + ' homepage animations');
     updateGallery();
   }
 
-  button.addEventListener('click', () => {
-    paused = !paused;
-    updateTicker();
-  });
   reducedMotion.addEventListener('change', updateTicker);
   updateTicker();
 
@@ -90,7 +80,7 @@ async function setupHomepageMotion() {
 
   updateGallery = () => {
     clearTimeout(timer);
-    const playing = !paused && !reducedMotion.matches && !document.hidden;
+    const playing = !reducedMotion.matches && !document.hidden;
     gallery.classList.toggle('hero-gallery-playing', playing);
     if (playing) {
       timer = setTimeout(() => {

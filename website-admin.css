@@ -37,3 +37,12 @@ button[data-action="delete"] { color: #8f2450; }
 textarea { resize: vertical; }
 
 #results-list, #feedback-list { max-height: 20rem; overflow-y: auto; }
+
+#registration-fields-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .65rem; }
+.registration-field-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: .5rem; padding: .7rem; border: 1px solid #e1d7ed; border-radius: .55rem; }
+.registration-field-row .actions { grid-column: 1 / -1; flex-wrap: wrap; }
+.remove-poster { display: flex; align-items: center; }
+.remove-poster input { width: auto; }
+@media (max-width: 580px) {
+  .registration-field-row { grid-template-columns: 1fr; }
+}

@@ -1,4 +1,4 @@
-import { getWebsiteItems, safePosterImage } from "./website-content.js?v=results-feedback";
+import { getWebsiteItems, getWebsiteAnnouncements, safePosterImage, defaultSchedule } from "./website-content.js?v=announcements-1";
 
 function textElement(tag, className, value) {
   const node = document.createElement(tag);
@@ -152,10 +152,10 @@ function replaceFeedback(items) {
 async function updateClassSchedule() {
   const [schedule, posters] = await Promise.all([
     getWebsiteItems("schedule").catch(() => null),
-    getWebsiteItems("posters").catch(() => null)
+    getWebsiteAnnouncements().catch(() => getWebsiteItems("posters").catch(() => null))
   ]);
   if (schedule) replaceSchedule(schedule);
-  if (posters?.length || schedule) replaceSlides(schedule, posters ?? []);
+  if (posters?.length || schedule) replaceSlides(schedule, (posters ?? []).filter(item => item.image).slice(0, 5));
 }
 
 if (document.getElementById("results-grid")) {
@@ -171,3 +171,43 @@ if (document.getElementById("results-grid")) {
 if (document.getElementById("motivation-grid")) {
   void getWebsiteItems("motivation").then(replaceMotivationVideos).catch(() => {});
 }
+
+async function showAnnouncements(list) {
+  const status = document.getElementById("public-announcements-status");
+  const schedule = document.getElementById("public-announcements-schedule");
+  const [posts, times] = await Promise.allSettled([getWebsiteAnnouncements(), getWebsiteItems("schedule")]);
+  if (posts.status === "fulfilled") {
+    status.textContent = posts.value.length ? "" : "No announcements have been posted yet.";
+    for (const item of posts.value) {
+      const card = textElement("article", "public-announcement", "");
+      card.append(textElement("h2", "", item.title));
+      if (safePosterImage(item.image)) {
+        const link = document.createElement("a");
+        link.href = item.image;
+        link.download = "class-poster.jpg";
+        link.setAttribute("aria-label", "Download poster for " + item.title);
+        const image = new Image();
+        image.src = item.image;
+        image.alt = "Class poster for " + item.title;
+        image.loading = "lazy";
+        link.append(image);
+        card.append(link);
+      }
+      if (item.note) card.append(textElement("p", "announcement-note", item.note));
+      list.append(card);
+    }
+  } else {
+    status.textContent = "Announcements could not load. Refresh the page to try again.";
+  }
+  const classes = times.status === "fulfilled" ? (times.value ?? defaultSchedule) : [];
+  for (const item of classes) {
+    const card = textElement("article", "public-announcement", "");
+    card.append(textElement("h3", "", item.title), textElement("p", "", item.day + " · " + item.time));
+    if (item.note) card.append(textElement("p", "", item.note));
+    schedule.append(card);
+  }
+  document.getElementById("public-timetable").hidden = !classes.length;
+}
+
+const publicAnnouncements = document.getElementById("public-announcements");
+if (publicAnnouncements) void showAnnouncements(publicAnnouncements);

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Website Admin | Accounting With Zimar</title>
   <link rel="icon" href="zimar-logo.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="website-admin.css">
+  <link rel="stylesheet" href="website-admin.css?v=announcements-1">
 <meta name="robots" content="noindex">
 </head>
 <body>
@@ -27,6 +27,21 @@
       </form>
     </section>
     <div id="editor" hidden>
+      <section class="panel" aria-labelledby="registration-editor-title">
+        <h2 id="registration-editor-title">Student registration form</h2>
+        <p>Add, edit, reorder or remove questions and choose which answers are required.</p>
+        <p id="registration-editor-message" role="status"></p>
+        <form id="registration-editor" method="post">
+          <fieldset disabled>
+            <legend>Form fields</legend>
+            <ol id="registration-fields-list"></ol>
+            <div class="actions">
+              <button type="button" id="add-registration-field">Add field</button>
+              <button type="submit" class="primary">Publish form</button>
+            </div>
+          </fieldset>
+        </form>
+      </section>
       <section class="panel" aria-labelledby="schedule-title">
         <h2 id="schedule-title">Class schedule</h2>
         <p>Changes appear on the website when visitors refresh it.</p>
@@ -43,18 +58,20 @@
           </fieldset>
         </form>
       </section>
-      <section class="panel" aria-labelledby="posters-title">
-        <h2 id="posters-title">Homepage posters</h2>
-        <p>Upload up to five posters. Schedule cards appear when no posters are uploaded.</p>
-        <ul id="posters-list" class="item-list"></ul>
-        <p id="posters-message" role="status"></p>
-        <form id="posters-form">
+      <section class="panel" aria-labelledby="announcements-title">
+        <h2 id="announcements-title">Announcements</h2>
+        <p>Post class updates and posters. All posts appear on the website’s Announcements page.</p>
+        <ul id="announcements-list" class="item-list"></ul>
+        <p id="announcements-message" role="status"></p>
+        <form id="announcements-form">
           <fieldset disabled>
-            <legend>Add or edit a poster</legend>
-            <label>Poster title <input name="title" type="text" maxlength="90" required></label>
-            <label>Poster image <input name="image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="poster-file-help"></label>
-            <small id="poster-file-help">JPG, PNG or WebP up to 10 MB. Images are resized for the website.</small>
-            <div class="actions"><button type="submit" class="primary">Add poster</button><button type="button" data-cancel hidden>Cancel edit</button></div>
+            <legend>Add or edit an announcement</legend>
+            <label>Announcement title <input name="title" type="text" maxlength="90" required></label>
+            <label>Details <textarea name="note" rows="3" maxlength="1000"></textarea></label>
+            <label>Poster image (optional) <input name="image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="poster-file-help"></label>
+            <small id="poster-file-help">JPG, PNG or WebP up to 10 MB. Landscape and portrait posters fit without cropping.</small>
+            <label class="remove-poster" hidden><input name="removeImage" type="checkbox"> Remove current poster</label>
+            <div class="actions"><button type="submit" class="primary">Add announcement</button><button type="button" data-cancel hidden>Cancel edit</button></div>
           </fieldset>
         </form>
       </section>
@@ -109,6 +126,6 @@
       </section>
     </div>
   </main>
-  <script type="module" src="website-admin.js?v=results-feedback"></script>
+  <script type="module" src="website-admin.js?v=announcements-1"></script>
 </body>
 </html>

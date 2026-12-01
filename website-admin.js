@@ -1,5 +1,6 @@
+import { setupRegistrationEditor } from "./website-admin-registration.js";
 import { app, db } from "./website-firebase.js";
-import { defaultSchedule, getWebsiteItems, saveWebsiteItem, safePosterImage, parseYouTubeLink } from "./website-content.js?v=results-feedback";
+import { defaultSchedule, getWebsiteItems, saveWebsiteItem, safePosterImage, parseYouTubeLink, getWebsiteAnnouncements, saveWebsiteAnnouncement } from "./website-content.js?v=announcements-1";
 import {
   getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
@@ -26,7 +27,7 @@ async function preparePoster(file) {
   try {
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d");
-    for (const [maxSide, quality] of [[1200, .82], [1050, .74], [900, .65], [750, .58]]) {
+    for (const [maxSide, quality] of [[1200, .82], [1050, .74], [900, .65], [750, .58], [600, .42]]) {
       const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
       canvas.width = Math.max(1, Math.round(bitmap.width * scale));
       canvas.height = Math.max(1, Math.round(bitmap.height * scale));
@@ -50,13 +51,13 @@ function setupPanel(panel) {
   const saveButton = form.querySelector('[type="submit"]');
   const cancel = form.querySelector("[data-cancel]");
   const isSchedule = panel === "schedule";
-  const isPoster = panel === "posters";
+  const isAnnouncement = panel === "announcements";
   const isVideo = panel === "motivation";
   const isResult = panel === "results";
   const isFeedback = panel === "feedback";
   const settings = {
     schedule: ["class", ["title", "day", "time", "note"]],
-    posters: ["poster", ["title"]],
+    announcements: ["announcement", ["title", "note"]],
     motivation: ["video", ["title", "caption"]],
     results: ["result", ["title", "batch", "grade", "score", "rank", "district"]],
     feedback: ["feedback", ["title", "batch", "stars", "comment"]]
@@ -77,6 +78,7 @@ function setupPanel(panel) {
     form.reset();
     saveButton.textContent = "Add " + noun;
     cancel.hidden = true;
+    if (isAnnouncement) form.elements.namedItem("removeImage").parentElement.hidden = true;
   }
 
   function renderList() {
@@ -84,7 +86,7 @@ function setupPanel(panel) {
     const ordered = isResult || isFeedback ? [...items].sort((a, b) => b.batch.localeCompare(a.batch)) : items;
     for (const item of ordered) {
       const row = document.createElement("li");
-      if (isPoster) {
+      if (isAnnouncement && item.image) {
         const thumb = new Image();
         thumb.src = item.image;
         thumb.alt = "";
@@ -118,7 +120,15 @@ function setupPanel(panel) {
     try {
       const data = buildFields ? await buildFields() : null;
       if (version !== sessionVersion) return;
-      const nextItems = await saveWebsiteItem(panel, previous?.id ?? crypto.randomUUID(), data, previous, items);
+      const id = previous?.id ?? crypto.randomUUID();
+      let nextItems;
+      if (isAnnouncement) {
+        await saveWebsiteAnnouncement(id, data, previous);
+        if (version !== sessionVersion) return;
+        nextItems = await getWebsiteAnnouncements();
+      } else {
+        nextItems = await saveWebsiteItem(panel, id, data, previous, items);
+      }
       if (version !== sessionVersion) return;
       items = nextItems;
       clearForm();
@@ -145,6 +155,7 @@ function setupPanel(panel) {
     clearForm();
     editing = item;
     for (const name of names) form.elements.namedItem(name).value = item[name];
+    if (isAnnouncement) form.elements.namedItem("removeImage").parentElement.hidden = !item.image;
     if (isVideo) form.elements.namedItem("videoUrl").value = "https://www.youtube.com/watch?v=" + item.videoId;
     saveButton.textContent = "Save changes";
     cancel.hidden = false;
@@ -184,14 +195,15 @@ function setupPanel(panel) {
       message.textContent = "Enter the student's feedback.";
       return;
     }
-    const file = isPoster ? form.elements.namedItem("image").files[0] : null;
     const previous = editing;
-    if (isPoster && !file && !previous) {
-      message.textContent = "Choose a poster image.";
+    const file = isAnnouncement ? form.elements.namedItem("image").files[0] : null;
+    const removeImage = isAnnouncement && form.elements.namedItem("removeImage").checked;
+    if (isAnnouncement && !file && (removeImage || !previous?.image) && !data.note) {
+      message.textContent = "Enter announcement details or choose a poster.";
       return;
     }
     void save(previous, async () => {
-      if (isPoster) data.image = file ? await preparePoster(file) : previous.image;
+      if (isAnnouncement) data.image = file ? await preparePoster(file) : removeImage ? "" : (previous?.image ?? "");
       return data;
     });
   });
@@ -204,7 +216,7 @@ function setupPanel(panel) {
     setBusy(true);
     if (!enabled) return;
     try {
-      const remoteItems = await getWebsiteItems(panel);
+      const remoteItems = await (isAnnouncement ? getWebsiteAnnouncements() : getWebsiteItems(panel));
       if (version !== sessionVersion) return;
       items = remoteItems ?? (isSchedule ? defaultSchedule : []);
       renderList();
@@ -216,7 +228,9 @@ function setupPanel(panel) {
   };
 }
 
-const loadPanels = ["schedule", "posters", "motivation", "results", "feedback"].map(setupPanel);
+const loadPanels = ["schedule", "announcements", "motivation", "results", "feedback"].map(setupPanel);
+
+loadPanels.push(setupRegistrationEditor());
 
 onAuthStateChanged(auth, async user => {
   const version = ++sessionVersion;

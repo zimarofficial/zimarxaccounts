@@ -1,6 +1,6 @@
 import { db } from "./website-firebase.js";
 import { initialResults, initialFeedback } from "./website-legacy-content.js";
-import { collection, doc, getDocFromServer, getDocsFromServer, runTransaction } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import { collection, doc, getDocFromServer, getDocsFromServer, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 export const defaultSchedule = [
   {id: "theory", title: "2027 Theory Class", day: "Saturday & Sunday", time: "8:00 PM – 10:00 PM", note: ""},
@@ -130,5 +130,43 @@ export function saveWebsiteItem(panel, id, fields, previous, currentItems) {
 
     transaction.set(ref, { items });
     return items;
+  });
+}
+
+export async function getWebsiteAnnouncements() {
+  const [stored, legacy] = await Promise.all([
+    getDocsFromServer(collection(db, "websiteAnnouncements")),
+    getWebsiteItems("posters")
+  ]);
+  const current = stored.docs.map(snapshot => {
+    const { title, note, image, createdAt } = snapshot.data();
+    return { id: snapshot.id, title, note, image, createdAt: createdAt?.toMillis() ?? 0, legacy: false };
+  }).sort((a, b) => b.createdAt - a.createdAt || a.id.localeCompare(b.id));
+  return [...current, ...(legacy ?? []).map(item => ({ ...item, note: "", legacy: true }))];
+}
+
+export async function saveWebsiteAnnouncement(id, fields, previous) {
+  const ref = doc(db, "websiteAnnouncements", id);
+  const legacyRef = doc(db, "websiteContent", "posters");
+  await runTransaction(db, async transaction => {
+    if (previous?.legacy) {
+      const legacy = readItems(await transaction.get(legacyRef), "posters") ?? [];
+      const current = legacy.find(item => item.id === id);
+      checkConcurrentChange(current, { id, title: previous.title, image: previous.image });
+      if (fields) checkConcurrentChange((await transaction.get(ref)).data(), null);
+      transaction.set(legacyRef, { items: legacy.filter(item => item.id !== id) });
+      if (fields) transaction.set(ref, { ...fields, createdAt: serverTimestamp() });
+      return;
+    }
+
+    const snapshot = await transaction.get(ref);
+    const current = snapshot.data();
+    const comparable = current && {
+      id, title: current.title, note: current.note, image: current.image,
+      createdAt: current.createdAt.toMillis(), legacy: false
+    };
+    checkConcurrentChange(comparable, previous);
+    if (fields) transaction.set(ref, { ...fields, createdAt: current?.createdAt ?? serverTimestamp() });
+    else transaction.delete(ref);
   });
 }
