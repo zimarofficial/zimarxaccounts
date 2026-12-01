@@ -1,3 +1,4 @@
+import { setupBrandingEditor } from "./website-admin-branding.js";
 import { setupRegistrationEditor } from "./website-admin-registration.js";
 import { app, db } from "./website-firebase.js";
 import { defaultSchedule, getWebsiteItems, saveWebsiteItem, safePosterImage, parseYouTubeLink, getWebsiteAnnouncements, saveWebsiteAnnouncement } from "./website-content.js?v=announcements-1";
@@ -230,7 +231,7 @@ function setupPanel(panel) {
 
 const loadPanels = ["schedule", "announcements", "motivation", "results", "feedback"].map(setupPanel);
 
-loadPanels.push(setupRegistrationEditor());
+loadPanels.push(setupRegistrationEditor(), setupBrandingEditor());
 
 onAuthStateChanged(auth, async user => {
   const version = ++sessionVersion;

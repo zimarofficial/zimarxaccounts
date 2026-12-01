@@ -90,11 +90,11 @@
           <img class="hero-photo-white" src="zimar-hero-02.jpg" width="1024" height="1536" alt="Zimar in a white shirt" aria-hidden="true" decoding="async">
           <img class="hero-photo-classroom" src="zimar-hero-03.jpg" width="1200" height="1600" alt="Zimar beside the classroom desk" aria-hidden="true" decoding="async">
         </div>
-        <figcaption><strong>Mohammedu Zimar</strong><span>Accounting Lecturer</span></figcaption>
+        <figcaption><strong data-branding-text="name">Mohammedu Zimar</strong><span data-branding-text="caption">Accounting Lecturer</span></figcaption>
       </figure>
       <ul class="hero-stats" aria-label="Class and channel statistics">
-        <li class="stat"><strong>100+</strong><span>Class sessions</span></li>
-        <li class="stat"><strong>950+</strong><span>YouTube subscribers</span></li>
+        <li class="stat"><strong data-branding-text="sessions">102+</strong><span>Class sessions</span></li>
+        <li class="stat"><strong data-branding-text="subscribers">950+</strong><span>YouTube subscribers</span></li>
       </ul>
     </div>
   </div>
@@ -237,18 +237,18 @@
     <h2 class="section-title">Meet the Lecturer</h2>
   </div>
   <div class="lec-inner">
-    <div class="fade-up"><div class="lec-photo-frame"><img src="zimar-portrait.jpg" width="1086" height="1448" alt="Zimar, Accounting Lecturer" loading="lazy"></div></div>
+    <div class="fade-up"><div class="lec-photo-frame"><img id="lecturer-portrait" src="zimar-portrait.jpg" width="1086" height="1448" alt="Zimar, Accounting Lecturer" loading="lazy"></div></div>
     <div class="fade-up">
-      <div class="lec-name">Mohammedu Zimar</div>
-      <div class="lec-title">Accounting Lecturer &amp; Educator</div>
+      <div class="lec-name" data-branding-text="name">Mohammedu Zimar</div>
+      <div class="lec-title" data-branding-text="title">Accounting Lecturer &amp; Educator</div>
       <div class="lec-signature">
-        <img src="zimar-signature.png" width="2048" height="2048" alt="Accounting with Mohammethu Zimar" loading="lazy">
+        <img id="lecturer-signature" src="zimar-signature.png" width="2048" height="2048" alt="Accounting with Mohammethu Zimar" loading="lazy">
       </div>
-      <p class="lec-bio">Passionate about making accounting simple and exam-ready. Structured theory, intensive paper practice, and dedicated revision — the goal is your success.</p>
+      <p class="lec-bio" data-branding-text="bio">Passionate about making accounting simple and exam-ready. Structured theory, intensive paper practice, and dedicated revision — the goal is your success.</p>
       <div class="lec-creds">
-        <div class="cred"><div class="cred-icon">🎓</div><span>BSc (Hons) Business Information Systems — University of Sri Jayewardenepura</span></div>
-        <div class="cred"><div class="cred-icon">📋</div><span>AAT Qualified</span></div>
-        <div class="cred"><div class="cred-icon">📊</div><span>950+ YouTube Subscribers · 102+ Sessions</span></div>
+        <div class="cred"><div class="cred-icon">🎓</div><span data-branding-text="qualification">BSc (Hons) Business Information Systems — University of Sri Jayewardenepura</span></div>
+        <div class="cred"><div class="cred-icon">📋</div><span data-branding-text="certification">AAT Qualified</span></div>
+        <div class="cred"><div class="cred-icon">📊</div><span><span data-branding-text="subscribers">950+</span> YouTube Subscribers · <span data-branding-text="sessions">102+</span> Sessions</span></div>
       </div>
     </div>
   </div>
@@ -361,5 +361,6 @@ setupClassSlider();
 </script>
 <script src="website-navigation.js?v=announcements-1" defer></script>
 <script type="module" src="website-public.js?v=announcements-1"></script>
+<script type="module" src="website-branding-public.js"></script>
 </body>
 </html>

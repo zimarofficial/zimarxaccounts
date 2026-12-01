@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Website Admin | Accounting With Zimar</title>
   <link rel="icon" href="zimar-logo.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="website-admin.css?v=announcements-1">
+  <link rel="stylesheet" href="website-admin.css?v=branding-1">
 <meta name="robots" content="noindex">
 </head>
 <body>
@@ -27,6 +27,66 @@
       </form>
     </section>
     <div id="editor" hidden>
+      <section class="panel" aria-labelledby="branding-editor-title">
+        <h2 id="branding-editor-title">Website branding and lecturer</h2>
+        <p>Update the homepage counts, lecturer profile and photos. The three hero photos also appear on the LMS sign-in page.</p>
+        <p id="branding-message" role="status"></p>
+        <form id="branding-form" method="post">
+          <fieldset disabled>
+            <legend>Homepage counts and lecturer profile</legend>
+            <div class="branding-fields">
+              <label>YouTube subscribers <input name="subscribers" type="number" min="0" max="999999999" step="1" required></label>
+              <label>Class sessions <input name="sessions" type="number" min="0" max="999999999" step="1" required></label>
+              <label>Lecturer name <input name="name" maxlength="80" required></label>
+              <label>Lecturer title <input name="title" maxlength="120" required></label>
+              <label>Hero photo caption <input name="caption" maxlength="80" required></label>
+              <label>Qualification <input name="qualification" maxlength="200" required></label>
+              <label>Certification <input name="certification" maxlength="160" required></label>
+            </div>
+            <label>Lecturer bio <textarea name="bio" rows="3" maxlength="600" required></textarea></label>
+            <h3>Photos</h3>
+            <small>Choose a JPG, PNG or WebP up to 10 MB. Leave a file field blank to keep the current photo.</small>
+            <div class="branding-photos">
+              <div class="branding-photo">
+                <img data-branding-preview="hero1" alt="Current hero photo 1" width="64" height="76">
+                <div>
+                  <label>Hero photo 1 <input type="file" name="hero1" accept="image/jpeg,image/png,image/webp"></label>
+                  <label class="branding-reset" hidden><input type="checkbox" name="hero1Reset"> Restore original</label>
+                </div>
+              </div>
+              <div class="branding-photo">
+                <img data-branding-preview="hero2" alt="Current hero photo 2" width="64" height="76">
+                <div>
+                  <label>Hero photo 2 <input type="file" name="hero2" accept="image/jpeg,image/png,image/webp"></label>
+                  <label class="branding-reset" hidden><input type="checkbox" name="hero2Reset"> Restore original</label>
+                </div>
+              </div>
+              <div class="branding-photo">
+                <img data-branding-preview="hero3" alt="Current hero photo 3" width="64" height="76">
+                <div>
+                  <label>Hero photo 3 <input type="file" name="hero3" accept="image/jpeg,image/png,image/webp"></label>
+                  <label class="branding-reset" hidden><input type="checkbox" name="hero3Reset"> Restore original</label>
+                </div>
+              </div>
+              <div class="branding-photo">
+                <img data-branding-preview="portrait" alt="Current lecturer portrait" width="64" height="76">
+                <div>
+                  <label>Lecturer portrait <input type="file" name="portrait" accept="image/jpeg,image/png,image/webp"></label>
+                  <label class="branding-reset" hidden><input type="checkbox" name="portraitReset"> Restore original</label>
+                </div>
+              </div>
+              <div class="branding-photo">
+                <img data-branding-preview="signature" alt="Current lecturer signature image" width="64" height="76">
+                <div>
+                  <label>Lecturer signature image <input type="file" name="signature" accept="image/jpeg,image/png,image/webp"></label>
+                  <label class="branding-reset" hidden><input type="checkbox" name="signatureReset"> Restore original</label>
+                </div>
+              </div>
+            </div>
+            <div class="actions"><button class="primary" type="submit">Save website and LMS settings</button></div>
+          </fieldset>
+        </form>
+      </section>
       <section class="panel" aria-labelledby="registration-editor-title">
         <h2 id="registration-editor-title">Student registration form</h2>
         <p>Add, edit, reorder or remove questions and choose which answers are required.</p>
@@ -126,6 +186,6 @@
       </section>
     </div>
   </main>
-  <script type="module" src="website-admin.js?v=announcements-1"></script>
+  <script type="module" src="website-admin.js?v=branding-1"></script>
 </body>
 </html>

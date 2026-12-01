@@ -46,3 +46,23 @@ textarea { resize: vertical; }
 @media (max-width: 580px) {
   .registration-field-row { grid-template-columns: 1fr; }
 }
+
+.branding-fields, .branding-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: .8rem;
+}
+.branding-photo {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem;
+  padding: .6rem;
+  border: 1px solid #e1d7ed;
+  border-radius: 10px;
+}
+.branding-photo img { object-fit: contain; border-radius: 6px; background: #f5efff; }
+.branding-photo input[type="file"] { min-width: 0; width: 100%; }
+.branding-reset { display: flex; align-items: center; margin-top: .4rem; }
+.branding-reset input { width: auto; }
+#branding-form h3 { margin: .7rem 0 0; }
