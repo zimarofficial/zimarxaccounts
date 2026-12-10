@@ -340,3 +340,12 @@ footer { padding: 1.5rem max(1.15rem, calc((100% - var(--width)) / 2)); display:
 #student-registration-fields .form-group:has(textarea) { grid-column: 1 / -1; }
 #student-registration-fields textarea { min-height: 5rem; font: inherit; }
 #student-registration-status:empty, #public-announcements-status:empty { display: none; }
+
+/* LMS app entry */
+.hero-btns .hero-install {
+  border-color: #e6ca91;
+  background: #fff1cd;
+  color: #2b1c39;
+  font-weight: 750;
+}
+.hero-btns .hero-install:hover { background: #ffe7a6; }
