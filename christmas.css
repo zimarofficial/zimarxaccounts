@@ -81,3 +81,113 @@ main > .youtube-section, .motivation-play { background: linear-gradient(140deg, 
 .panel button { background: var(--pine-light); color: var(--pine); border-color: var(--pine-border); }
 .panel button.primary { background: var(--pine); color: white; border-color: var(--pine); }
 .panel button[data-action="delete"] { background: var(--cranberry-pale); color: var(--cranberry-dark); }
+
+:root { --christmas-season: on; }
+
+.christmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+  background-image:
+    radial-gradient(circle at 31px 55px, #fffdf6 0 1px, #426c6459 1.3px, transparent 2.1px),
+    radial-gradient(circle at 166px 137px, #fffbeb 0 1.4px, #426c644d 1.7px, transparent 2.6px),
+    radial-gradient(circle at 81px 204px, #fff 0 1px, #426c6459 1.3px, transparent 2px);
+  background-size: 223px 281px;
+  animation: christmas-snowfall 16s linear infinite;
+}
+.christmas-snow::before, .christmas-snow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 48px 192px, #fffdf8 0 2px, #426c6473 2.5px, transparent 3.4px),
+    radial-gradient(circle at 202px 26px, #fffef8 0 2.5px, #426c6466 3px, transparent 4px),
+    radial-gradient(circle at 260px 104px, #fffdf6 0 1.6px, #426c6466 2px, transparent 3px);
+  background-size: 307px 293px;
+  opacity: .85;
+  animation: christmas-snow-drift 10s linear infinite;
+}
+.christmas-snow::after {
+  background-size: 389px 377px;
+  opacity: .5;
+  animation: christmas-snow-near 8s linear infinite;
+}
+@keyframes christmas-snowfall { to { background-position: 223px 562px; } }
+@keyframes christmas-snow-drift { to { background-position: -307px 586px; } }
+@keyframes christmas-snow-near { to { background-position: 389px 754px; } }
+
+.christmas-tree {
+  display: block;
+  position: absolute;
+  width: clamp(86px, 12vw, 174px);
+  aspect-ratio: 4 / 5;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 .65rem 1.1rem #071a1485);
+}
+.christmas-tree::before {
+  content: "";
+  position: absolute;
+  inset: 87% 42% 0;
+  background: linear-gradient(90deg, #795138, #b47b4d 62%, #62351f);
+  border-radius: .22rem;
+}
+.christmas-tree::after {
+  content: "";
+  position: absolute;
+  inset: 0 37% auto;
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #fff1b4, #e6a840);
+  clip-path: polygon(50% 0, 61% 35%, 100% 36%, 71% 59%, 80% 100%, 50% 77%, 20% 100%, 29% 59%, 0 36%, 39% 35%);
+}
+.christmas-tree b {
+  position: absolute;
+  inset: 14% 21% auto;
+  height: 34%;
+  background: linear-gradient(130deg, #438d69 30%, #155943 62%, #0b3729);
+  clip-path: polygon(50% 0, 67% 44%, 72% 44%, 85% 72%, 91% 72%, 100% 97%, 77% 91%, 78% 100%, 51% 92%, 24% 100%, 24% 91%, 0 97%, 10% 72%, 16% 72%, 29% 44%, 34% 44%);
+  z-index: 2;
+}
+.christmas-tree b:nth-child(2) { inset: 31% 9% auto; height: 40%; z-index: 1; }
+.christmas-tree b:nth-child(3) { inset: 51% 0 auto; height: 43%; z-index: 0; }
+.christmas-tree i {
+  position: absolute;
+  z-index: 3;
+  width: 8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffdf92;
+  box-shadow: inset 0 -2px #965a3d50, 0 0 .45rem #ffe3a5a0;
+  top: 77%;
+  left: 27%;
+}
+.christmas-tree i:nth-of-type(2) { top: 65%; left: 60%; background: #ff786e; }
+.christmas-tree i:nth-of-type(3) { top: 57%; left: 38%; }
+.christmas-tree i:nth-of-type(4) { top: 43%; left: 54%; background: #ff786e; }
+.christmas-tree i:nth-of-type(5) { top: 35%; left: 41%; }
+.christmas-tree i:nth-of-type(6) { top: 82%; left: 64%; }
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow { display: none; }
+}
+@media print {
+  .christmas-snow { display: none; }
+}
+
+body > nav, body > .mobile-menu.open { background: linear-gradient(105deg, #8d273b, #5c1727 75%); }
+.hero {
+  background-image: var(--snow-specks),
+    radial-gradient(ellipse at 83% 12%, #4d805b98, transparent 50%),
+    linear-gradient(120deg, #671e30 0%, #43232a 31%, #153f31 68%, #0c2923 100%);
+}
+.hero .btn-primary { background: #a42c41; color: #fff8ec; border-color: #d89691; }
+.hero .btn-primary:hover { background: #7f2335; }
+.study-ticker { background: #80273a; color: #fff8ec; }
+.hero .christmas-tree { bottom: max(1rem, 7%); right: max(1rem, calc((100% - 1400px) / 2)); }
+@media (max-width: 1050px) {
+  .hero .christmas-tree { width: clamp(64px, 11vw, 110px); }
+}
+@media (max-width: 720px) {
+  .hero .christmas-tree { width: clamp(58px, 15vw, 95px); bottom: .65rem; right: .35rem; }
+}
