@@ -1,0 +1,83 @@
+/* Seasonal colours for the public website and its admin panel. */
+:root {
+  --pine: #143c32;
+  --pine-deep: #0c2923;
+  --pine-light: #e9f1e9;
+  --cranberry: #972b3e;
+  --cranberry-dark: #742032;
+  --cranberry-pale: #f8e8e9;
+  --ivory: #fbf7ed;
+  --holly-gold: #f3d28f;
+  --pine-border: #d5e0d5;
+  --snow-specks:
+    radial-gradient(circle at 17px 24px, #fff8df52 0 1px, transparent 2px),
+    radial-gradient(circle at 92px 69px, #fff8df2e 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 144px 39px, #f3d28f66 0 1px, transparent 2px);
+  --violet: var(--cranberry);
+  --purple: var(--pine);
+  --purple-dark: var(--pine);
+  --purple-pale: var(--pine-light);
+  --purple-soft: var(--ivory);
+  --lavender: var(--holly-gold);
+  --gold: var(--holly-gold);
+  --page: var(--ivory);
+  --offwhite: #fffdf7;
+  --light: var(--pine-light);
+  --border: var(--pine-border);
+  --text: #182d26;
+  --text2: #3e534a;
+  --muted: #4b6358;
+}
+
+:root { background: var(--ivory); color: var(--text); }
+:focus-visible { outline-color: var(--cranberry); }
+:is(nav, footer), .mobile-menu.open { background: var(--pine-deep); color: #fffdf6; }
+nav, .admin-header { border-top: 3px solid var(--holly-gold); }
+.nav-links a, .footer-links a { color: #f1f5ed; }
+.nav-logo strong, .hero-recordings { color: var(--holly-gold); }
+.nav-cta .student-login, .btn-outline { border-color: #f3d28f80; }
+.mobile-menu a[aria-current="page"] { background: var(--pine); }
+.mobile-menu .student-login { background: var(--cranberry); border-color: #f3d28f80; }
+
+.hero {
+  background: var(--snow-specks),
+    radial-gradient(ellipse at 85% 10%, #2a6350 0%, transparent 55%),
+    linear-gradient(145deg, var(--pine), var(--pine-deep) 80%);
+  background-size: 187px 111px, 187px 111px, 187px 111px, auto, auto;
+  border-bottom: 2px solid var(--holly-gold);
+}
+.hero::before {
+  background: radial-gradient(ellipse at 72% 43%, #daa35738, transparent 54%),
+    radial-gradient(ellipse at 52% 65%, #b747513d, transparent 60%);
+}
+.hero-badge, .poster-kicker, .poster-time { color: #f4dba6; }
+.hero-sub, .hero-teacher figcaption span, .stat span,
+.youtube-section .section-sub, .yt-stat-label { color: #e6eee5; }
+.portrait-orbit { border-color: #f3d28fa8; }
+.portrait-orbit + .portrait-orbit { border-color: #f3d28f56; }
+.portrait-orbit::after { background: #fff0c8; box-shadow: 0 0 .85rem .2rem #f3d28faf; }
+.hero-teacher { border-color: #f3d28f94; background: var(--pine-deep); }
+.hero-teacher figcaption { background: linear-gradient(transparent, #0c211bea); }
+.hero-stats .stat { background: #132d25f0; border-color: #f3d28f90; }
+.btn-join, .btn-primary { color: var(--pine-deep); }
+.btn-yt, .btn-submit, .fb-filter.active { background: var(--cranberry); border-color: var(--cranberry); color: white; }
+:is(.btn-yt, .btn-submit, .fb-filter.active):hover { background: var(--cranberry-dark); color: white; }
+
+.highlights-section, main > :is(.specials, .achievements, .contact-section) { background: var(--pine-light); border-color: var(--pine-border); }
+.registration-section, .public-announcement img { background: var(--ivory); }
+.slider-actions button, .fb-filter { color: var(--pine); border-color: var(--pine-border); }
+.slider-actions button:hover, .fb-filter:not(.active):hover { background: var(--pine-light); }
+.results-batch > h3, .slider-status { color: var(--pine); }
+main > .youtube-section, .motivation-play { background: linear-gradient(140deg, var(--pine), var(--pine-deep)); }
+.class-slide { background: linear-gradient(135deg, var(--pine), var(--pine-deep)); border-color: #567a66; }
+.class-slide.paper { background: linear-gradient(135deg, #2c5044, #18342b); border-color: #668375; }
+.class-slide.revision { background: linear-gradient(135deg, var(--cranberry), var(--cranberry-dark)); border-color: #be8081; }
+.form-group :is(input, select, textarea) { border-color: var(--pine-border); }
+:is(.spec-card, .time-card, .ach-card, .vid-card, .fb-card):hover { border-color: #9db5a4; }
+
+.admin-header a, .admin-header p, .panel > p, small { color: var(--text2); }
+:is(.admin-header, .panel, fieldset, .registration-field-row, .branding-photo), .item-list li,
+.panel :is(input, select, textarea) { border-color: var(--pine-border); }
+.panel button { background: var(--pine-light); color: var(--pine); border-color: var(--pine-border); }
+.panel button.primary { background: var(--pine); color: white; border-color: var(--pine); }
+.panel button[data-action="delete"] { background: var(--cranberry-pale); color: var(--cranberry-dark); }
