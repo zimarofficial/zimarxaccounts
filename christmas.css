@@ -191,3 +191,217 @@ body > nav, body > .mobile-menu.open { background: linear-gradient(105deg, #8d27
 @media (max-width: 720px) {
   .hero .christmas-tree { width: clamp(58px, 15vw, 95px); bottom: .65rem; right: .35rem; }
 }
+
+.christmas-loading-santa {
+  position: relative;
+  isolation: isolate;
+  width: 88px;
+  height: 103px;
+  flex: 0 0 88px;
+  filter: drop-shadow(0 5px 3px #11231860);
+}
+.christmas-loading-santa span { position: absolute; display: block; }
+.christmas-loading .santa-head {
+  inset: 19px auto auto 15px;
+  width: 54px;
+  height: 51px;
+  z-index: 2;
+}
+.christmas-loading .santa-hat {
+  inset: -17px 3px auto;
+  height: 27px;
+  background: linear-gradient(150deg, #ef665c 4%, #ac2334 55%, #721325);
+  border-radius: 85% 45% 15% 15%;
+  transform: rotate(-9deg);
+  z-index: 2;
+}
+.christmas-loading .santa-hat::before, .santa-hat::after, .santa-arm::after {
+  content: "";
+  position: absolute;
+  background: #fff4db;
+}
+.christmas-loading .santa-hat::before {
+  inset: auto -4px -2px;
+  height: 9px;
+  border-radius: 999px;
+  box-shadow: inset 0 -2px #dec5ad;
+}
+.christmas-loading .santa-hat::after {
+  top: 5px;
+  right: -8px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  box-shadow: inset 0 -2px #dec5ad;
+}
+.christmas-loading .santa-face {
+  inset: 8px 5px auto;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #ffe1b6, #f2ab88);
+}
+.christmas-loading .santa-face::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  width: 4px;
+  height: 5px;
+  border-radius: 50%;
+  background: #332826;
+  box-shadow: 21px 0 #332826, -4px 9px 0 2px #ec8f81, 25px 9px 0 2px #ec8f81;
+}
+.christmas-loading .santa-beard {
+  inset: 15px 0 0;
+  border-radius: 43% 45% 50% 50%;
+  background: linear-gradient(160deg, #fffdf7 45%, #d5e0e6);
+}
+.christmas-loading .santa-nose {
+  top: 21px;
+  left: 21px;
+  width: 12px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e99079;
+  z-index: 1;
+}
+.christmas-loading .santa-mouth {
+  top: 32px;
+  left: 22px;
+  width: 10px;
+  height: 7px;
+  border-radius: 0 0 60% 60%;
+  background: #803347;
+  transform-origin: top;
+}
+.christmas-loading .santa-moustache { top: 28px; inset-inline: 10px; height: 7px; }
+.christmas-loading .santa-moustache::before, .santa-moustache::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 8px;
+  border-radius: 65% 45%;
+  background: #fffdf5;
+  transform: rotate(-15deg);
+}
+.christmas-loading .santa-moustache::after { right: 0; transform: rotate(15deg); }
+.christmas-loading .santa-coat {
+  inset: 53px auto auto 21px;
+  width: 45px;
+  height: 37px;
+  border-radius: 45% 45% 32% 32%;
+  background: linear-gradient(#c83445 48%, #35282b 48% 66%, #c83445 66% 86%, #f5e9ce 86%);
+  box-shadow: inset -7px 0 #69152b55;
+}
+.christmas-loading .santa-coat::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 17px;
+  width: 9px;
+  height: 7px;
+  border: 2px solid #f1ca72;
+  border-radius: 2px;
+}
+.christmas-loading .santa-arm {
+  top: 59px;
+  left: 59px;
+  width: 27px;
+  height: 11px;
+  border-radius: 6px;
+  background: #b62b3e;
+  transform: rotate(-47deg);
+  transform-origin: 2px 6px;
+}
+.christmas-loading .santa-arm::after {
+  inset: -3px -2px -3px auto;
+  width: 14px;
+  border-radius: 50%;
+  box-shadow: inset -2px -2px #dfc9b7;
+}
+.christmas-loading .santa-leg {
+  top: 83px;
+  width: 9px;
+  height: 17px;
+  border-radius: 3px 3px 5px 5px;
+  background: linear-gradient(#a5293d 36%, #32292c 36%);
+  transform-origin: 50% 15%;
+}
+.christmas-loading .santa-leg-front { left: 28px; }
+.christmas-loading .santa-leg-back { left: 48px; }
+.christmas-loading .santa-leg::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 -6px;
+  height: 7px;
+  border-radius: 7px 3px 3px 5px;
+  background: #32292c;
+}
+
+.christmas-loading {
+  position: fixed;
+  z-index: 1100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: #fff9e9;
+  background:
+    radial-gradient(ellipse at 72% 18%, #7a3045 0%, transparent 58%),
+    linear-gradient(145deg, #173d32, #0c2923 75%);
+  pointer-events: none;
+}
+
+.christmas-loading-card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: min(100%, 20rem);
+  overflow: hidden;
+  padding: 1.1rem 1.1rem 1.5rem;
+  border: 1px solid #f3d28f80;
+  border-radius: 1rem;
+  background: #102e25;
+  box-shadow: 0 18px 64px #081b18a3;
+}
+.christmas-loading-stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 115px;
+}
+.christmas-loading-santa {
+  animation: christmas-loader-run .55s cubic-bezier(.2,.65,.33,1) both;
+}
+.christmas-loading-santa .santa-arm {
+  animation: christmas-loader-wave .58s .5s ease-in-out 3;
+}
+.christmas-loading-santa .santa-leg {
+  animation: christmas-loader-stride .2s ease-in-out 3;
+}
+.christmas-loading-santa .santa-leg-back { animation-direction: reverse; }
+.christmas-loading-text {
+  margin: .35rem 0 0;
+  padding: .55rem .85rem;
+  color: #632c31;
+  background: #fff0d2;
+  border-radius: .75rem;
+  font: 800 clamp(1rem, 4vw, 1.22rem)/1.3 system-ui, sans-serif;
+}
+@keyframes christmas-loader-run {
+  from { transform: translateX(calc(100% + 85px)) rotate(-13deg); }
+  80% { transform: translateX(-.35rem) rotate(4deg); }
+  to { transform: none; }
+}
+@keyframes christmas-loader-wave {
+  0%, 100% { transform: rotate(-47deg); }
+  36% { transform: rotate(-81deg); }
+  65% { transform: rotate(-25deg); }
+}
+@keyframes christmas-loader-stride {
+  0%, 100% { transform: rotate(31deg); }
+  50% { transform: rotate(-36deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .christmas-loading-santa, .christmas-loading-santa span { animation: none !important; }
+}
