@@ -1,5 +1,5 @@
 import { db } from "./website-firebase.js";
-import { applyHeroPhotos, readBranding, replaceBrandingImage } from "./shared-branding.js";
+import { applyHeroPhotos, readBranding, replaceBrandingImage } from "./shared-branding.js?v=photos-1";
 
 const count = new Intl.NumberFormat("en-LK");
 void readBranding(db).then(branding => {
