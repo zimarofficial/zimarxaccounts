@@ -1,4 +1,4 @@
-import { setupBrandingEditor } from "./website-admin-branding.js";
+import { setupBrandingEditor } from "./website-admin-branding.js?v=branding-save-2";
 import { setupRegistrationEditor } from "./website-admin-registration.js";
 import { app, db } from "./website-firebase.js";
 import { defaultSchedule, getWebsiteItems, saveWebsiteItem, safePosterImage, parseYouTubeLink, getWebsiteAnnouncements, saveWebsiteAnnouncement } from "./website-content.js?v=announcements-1";

@@ -58,6 +58,14 @@ export function setupBrandingEditor() {
     }
   }
 
+  form.addEventListener("invalid", event => {
+    const field = event.target;
+    const label = field.labels?.[0]?.textContent.trim() || "This field";
+    status.textContent = field.type === "number"
+      ? `${label}: enter a whole number from 0 to 999999999 using digits only.`
+      : `${label}: ${field.validationMessage}`;
+  }, true);
+
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const request = session;
@@ -93,11 +101,17 @@ export function setupBrandingEditor() {
       if (session !== request) return;
       current = { ...draft, revision: revision + 1 };
       render();
-      status.textContent = "Saved. Refresh the website homepage or LMS login to see the changes.";
+      status.textContent = "Saved to Firebase. Refresh Home or Free Classes to check the counts.";
     } catch (error) {
-      if (session === request) status.textContent = error.code
-        ? "Could not save the settings. Check the Firestore rules and your connection."
-        : error.message;
+      if (session === request) {
+        if (error.code === "permission-denied") {
+          status.textContent = "Save denied. Confirm this account has active admin access in Firebase.";
+        } else if (error.code === "unavailable" || error.code === "deadline-exceeded") {
+          status.textContent = "Firebase could not be reached. Check your connection and try Save again.";
+        } else {
+          status.textContent = error.message || "Could not save the settings. Try again.";
+        }
+      }
     } finally {
       if (session === request) controls.disabled = false;
     }
