@@ -1,0 +1,9 @@
+PUBLISH THE NEW RESULTS AND FEEDBACK PAGES NOW
+
+Replace or add the ten files in the ZIP in the GitHub Pages folder that
+already contains index.html. Commit the changes. Leave the current
+christmas.css files and Firebase deployment alone.
+
+Home shows up to three Results and three Feedback entries. The new pages
+show all published entries and filter by A/L batch. Manage entries from
+the existing Website Admin page.

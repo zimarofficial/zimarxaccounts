@@ -340,3 +340,8 @@ footer { padding: 1.5rem max(1.15rem, calc((100% - var(--width)) / 2)); display:
 #student-registration-fields .form-group:has(textarea) { grid-column: 1 / -1; }
 #student-registration-fields textarea { min-height: 5rem; font: inherit; }
 #student-registration-status:empty, #public-announcements-status:empty { display: none; }
+
+.student-entry-link { margin-top: 1.2rem; }
+.student-batch-picker { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin-bottom: .85rem; font-weight: 650; }
+.student-batch-picker select { padding: .48rem .65rem; border: 1px solid var(--border); border-radius: .55rem; color: var(--text); background: #fff; font: inherit; }
+.results-batch > .student-batch-heading { margin: 1rem 0 .65rem; font-size: 1.18rem; color: var(--purple-dark); }

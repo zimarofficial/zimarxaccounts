@@ -72,81 +72,91 @@ function replaceMotivationVideos(items) {
   section.hidden = !items.length;
 }
 
-function replaceResults(items) {
-  const root = document.getElementById("results-grid");
-  root.replaceChildren();
-  if (!items.length) {
-    root.append(textElement("p", "", "Results will be published here."));
-    return;
-  }
+const batchesOf = items => [...new Set(items.map(item => item.batch))].sort((a, b) => Number(b) - Number(a));
 
-  const batches = [...new Set(items.map(item => item.batch))].sort().reverse();
-  for (const batch of batches) {
-    const group = document.createElement("section");
-    group.className = "results-batch";
-    group.append(textElement("h3", "", batch + " Batch Results"));
-    const cards = textElement("div", "ach-grid", "");
-    const results = items.filter(item => item.batch === batch)
-      .sort((a, b) => (Number(a.rank) || Infinity) - (Number(b.rank) || Infinity));
-    for (const item of results) {
-      const card = textElement("article", "ach-card", "");
-      card.append(textElement("h4", "ach-name", item.title), textElement("p", "ach-result", "Result: " + item.grade));
-      for (const [label, value] of [["Z-Score", item.score], ["District Rank", item.rank && "#" + item.rank], ["District", item.district]]) {
-        if (!value) continue;
-        const row = textElement("div", "ach-row", "");
-        row.append(textElement("span", "label", label), textElement("span", "val", value));
-        card.append(row);
-      }
-      cards.append(card);
-    }
-    group.append(cards);
-    root.append(group);
+function resultCard(item, preview) {
+  const card = textElement("article", "ach-card", "");
+  card.append(textElement(preview ? "h3" : "h4", "ach-name", item.title),
+    textElement("p", "ach-result", "Result: " + item.grade));
+  const details = [
+    ...(preview ? [["Batch", item.batch]] : []),
+    ["Z-Score", item.score],
+    ["District Rank", item.rank && "#" + item.rank],
+    ["District", item.district],
+  ];
+  for (const [label, value] of details) {
+    if (!value) continue;
+    const row = textElement("div", "ach-row", "");
+    row.append(textElement("span", "label", label), textElement("span", "val", value));
+    card.append(row);
   }
+  return card;
 }
 
-let selectedFeedbackBatch = "all";
+function feedbackCard(item) {
+  const card = textElement("article", "fb-card", "");
+  const stars = textElement("p", "fb-stars", "★".repeat(Number(item.stars)));
+  stars.setAttribute("role", "img");
+  stars.setAttribute("aria-label", item.stars + " out of 5 stars");
+  const attribution = textElement("div", "fb-footer", "");
+  attribution.append(textElement("span", "fb-name", item.title),
+    textElement("span", "fb-batch", item.batch + " Batch"));
+  card.append(stars, textElement("blockquote", "fb-comment", item.comment), attribution);
+  return card;
+}
 
-function replaceFeedback(items) {
-  const filters = document.getElementById("feedback-filters");
-  const grid = document.getElementById("fb-grid");
-  const batches = [...new Set(items.map(item => item.batch))].sort().reverse();
-  if (!batches.includes(selectedFeedbackBatch)) selectedFeedbackBatch = "all";
-  filters.replaceChildren();
-  grid.replaceChildren();
+function renderStudentEntries(root, panel, items) {
+  const results = panel === "results";
+  const renderCard = results ? resultCard : feedbackCard;
+  const listClass = results ? "ach-grid" : "fb-grid";
+  const byRank = (a, b) => (Number(a.rank) || Infinity) - (Number(b.rank) || Infinity);
+  const batches = batchesOf(items);
+  const grouped = new Map(batches.map(batch => [batch, []]));
+  for (const item of items) grouped.get(item.batch).push(item);
+  if (results) for (const group of grouped.values()) group.sort(byRank);
+
+  root.replaceChildren();
   if (!items.length) {
-    grid.append(textElement("p", "", "Student feedback will be published here."));
+    root.append(textElement("p", "", (results ? "Results" : "Student feedback") + " will be published here."));
     return;
   }
 
-  function show(batch) {
-    selectedFeedbackBatch = batch;
-    for (const button of filters.querySelectorAll("button")) {
-      const active = button.dataset.batch === batch;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", String(active));
-    }
-    grid.replaceChildren();
-    for (const item of items.filter(item => batch === "all" || item.batch === batch)) {
-      const card = textElement("article", "fb-card", "");
-      const stars = textElement("p", "fb-stars", "★".repeat(Number(item.stars)));
-      stars.setAttribute("role", "img");
-      stars.setAttribute("aria-label", item.stars + " out of 5 stars");
-      const attribution = textElement("div", "fb-footer", "");
-      attribution.append(textElement("span", "fb-name", item.title),
-        textElement("span", "fb-batch", item.batch + " Batch"));
-      card.append(stars, textElement("blockquote", "fb-comment", item.comment), attribution);
-      grid.append(card);
-    }
+  const limit = Number(root.dataset.previewLimit);
+  if (limit > 0) {
+    const grid = textElement("div", listClass, "");
+    const featured = batches.flatMap(batch => grouped.get(batch)).slice(0, limit);
+    grid.append(...featured.map(item => renderCard(item, true)));
+    root.append(grid);
+    return;
   }
 
-  for (const batch of ["all", ...batches]) {
-    const button = textElement("button", "fb-filter", batch === "all" ? "All" : batch + " Batch");
-    button.type = "button";
-    button.dataset.batch = batch;
-    button.addEventListener("click", () => show(batch));
-    filters.append(button);
+  const filter = document.getElementById(panel + "-batch-filter");
+  function showBatch(batch) {
+    const sections = (batch ? [batch] : batches).map(year => {
+      const section = textElement("section", "results-batch", "");
+      const entries = grouped.get(year);
+      const grid = textElement("div", listClass, "");
+      grid.append(...entries.map(item => renderCard(item, false)));
+      section.append(textElement("h2", "student-batch-heading", year + " Batch"), grid);
+      return section;
+    });
+    root.replaceChildren(...sections);
   }
-  show(selectedFeedbackBatch);
+  if (filter) {
+    filter.replaceChildren(new Option("All batches", ""),
+      ...batches.map(batch => new Option(batch + " Batch", batch)));
+    filter.disabled = false;
+    filter.addEventListener("change", () => showBatch(filter.value));
+  }
+  showBatch("");
+}
+
+function loadStudentEntries(panel) {
+  const root = document.getElementById(panel === "results" ? "results-grid" : "fb-grid");
+  if (!root) return;
+  void getWebsiteItems(panel).then(items => renderStudentEntries(root, panel, items)).catch(() => {
+    root.textContent = (panel === "results" ? "Results" : "Feedback") + " could not load. Refresh the page to try again.";
+  });
 }
 
 async function updateClassSchedule() {
@@ -158,15 +168,9 @@ async function updateClassSchedule() {
   if (posters?.length || schedule) replaceSlides(schedule, (posters ?? []).filter(item => item.image).slice(0, 5));
 }
 
-if (document.getElementById("results-grid")) {
-  void getWebsiteItems("results").then(replaceResults).catch(() => {
-    document.getElementById("results-grid").textContent = "Results could not load. Refresh the page to try again.";
-  });
-  void getWebsiteItems("feedback").then(replaceFeedback).catch(() => {
-    document.getElementById("fb-grid").textContent = "Feedback could not load. Refresh the page to try again.";
-  });
-  void updateClassSchedule();
-}
+loadStudentEntries("results");
+loadStudentEntries("feedback");
+if (document.querySelector("#classes2 .time-grid")) void updateClassSchedule();
 
 if (document.getElementById("motivation-grid")) {
   void getWebsiteItems("motivation").then(replaceMotivationVideos).catch(() => {});
