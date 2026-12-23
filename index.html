@@ -22,6 +22,29 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Accounting With Zimar","url":"https://learnwithzimar.edu.lk/"}</script>
   <link rel="stylesheet" href="christmas.css?v=christmas-loader-1">
+<style>
+  .hero-stats strong[data-branding-text]:empty::before {
+    content: "";
+    display: inline-block;
+    width: 3.5rem;
+    height: 0.85em;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ffffff25, #ffffff60, #ffffff25);
+    background-size: 200% 100%;
+    animation: hero-count-shimmer 1.4s linear infinite;
+  }
+
+  @keyframes hero-count-shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: 0 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-stats strong[data-branding-text]:empty::before {
+      animation: none;
+    }
+  }
+</style>
 </head>
 <body>
   <script src="christmas.js?v=christmas-loader-1"></script>
@@ -95,8 +118,8 @@
         <figcaption><strong data-branding-text="name">Mohammedu Zimar</strong><span data-branding-text="caption">Accounting Lecturer</span></figcaption>
       </figure>
       <ul class="hero-stats" aria-label="Class and channel statistics">
-        <li class="stat"><strong data-branding-text="sessions">102+</strong><span>Class sessions</span></li>
-        <li class="stat"><strong data-branding-text="subscribers">950+</strong><span>YouTube subscribers</span></li>
+        <li class="stat"><strong data-branding-text="sessions"></strong><span>Class sessions</span></li>
+        <li class="stat"><strong data-branding-text="subscribers"></strong><span>YouTube subscribers</span></li>
       </ul>
     </div>
   </div>
