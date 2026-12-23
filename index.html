@@ -45,32 +45,6 @@
     }
   }
 </style>
-<style>
-  :is(.ach-grid,.fb-grid).student-card-row { display:block; }
-  .student-card-scroll-controls { display:flex; justify-content:flex-end; margin:.5rem 0; }
-  .student-card-scroll-controls button {
-    min-height:36px; border:1px solid #cbbada; border-radius:.65rem;
-    padding:.4rem .75rem; background:#fff; color:#402661; font:inherit;
-    font-size:.82rem; cursor:pointer;
-  }
-  .student-card-scroll { overflow-x:auto; padding:.25rem .12rem .85rem; }
-  .student-card-scroll.is-scrolling { overflow:hidden; }
-  .student-card-track,.student-card-group { display:flex; width:max-content; }
-  .student-card-group { gap:1rem; padding-inline-end:1rem; }
-  .student-card-group > .ach-card { width:min(76vw,15.5rem); text-align:left; }
-  .student-card-group > .fb-card { width:min(80vw,22rem); display:flex; flex-direction:column; }
-  .student-card-group .fb-footer { margin-top:auto; }
-  .student-card-scroll.is-scrolling .student-card-track {
-    animation:student-cards-scroll var(--student-scroll-time) linear infinite;
-  }
-  .student-card-scroll:is(:hover,:focus-within,[data-paused]) .student-card-track { animation-play-state:paused; }
-  @keyframes student-cards-scroll { to { transform:translateX(var(--student-scroll-distance)); } }
-  @media (prefers-reduced-motion:reduce) {
-    .student-card-scroll.is-scrolling { overflow-x:auto; }
-    .student-card-scroll.is-scrolling .student-card-track { animation:none; }
-    .student-card-group[data-scroll-copy] { display:none; }
-  }
-</style>
 </head>
 <body>
   <script src="christmas.js?v=christmas-loader-1"></script>
@@ -414,7 +388,7 @@ setupClassSlider();
 
 </script>
 <script src="website-navigation.js?v=announcements-1" defer></script>
-<script type="module" src="website-public.js?v=student-scroll-1"></script>
+<script type="module" src="website-public.js?v=announcements-1"></script>
 <script type="module" src="website-branding-public.js"></script>
 </body>
 </html>
