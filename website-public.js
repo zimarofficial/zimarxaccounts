@@ -1,4 +1,4 @@
-import { setupStudentCardScroll } from "./student-card-scroll.js?v=student-slide-2";
+import { setupStudentCardScroll } from "./student-card-scroll.js?v=student-scroll-1";
 import { getWebsiteItems, getWebsiteAnnouncements, safePosterImage, defaultSchedule } from "./website-content.js?v=announcements-1";
 
 function textElement(tag, className, value) {

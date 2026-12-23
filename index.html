@@ -60,10 +60,14 @@
   .student-card-group > .ach-card { width:min(76vw,15.5rem); text-align:left; }
   .student-card-group > .fb-card { width:min(80vw,22rem); display:flex; flex-direction:column; }
   .student-card-group .fb-footer { margin-top:auto; }
-  .student-card-scroll.is-scrolling .student-card-track { will-change:transform; }
+  .student-card-scroll.is-scrolling .student-card-track {
+    animation:student-cards-scroll var(--student-scroll-time) linear infinite;
+  }
+  .student-card-scroll:is(:hover,:focus-within,[data-paused]) .student-card-track { animation-play-state:paused; }
+  @keyframes student-cards-scroll { to { transform:translateX(var(--student-scroll-distance)); } }
   @media (prefers-reduced-motion:reduce) {
     .student-card-scroll.is-scrolling { overflow-x:auto; }
-    .student-card-scroll.is-scrolling .student-card-track { transform:none !important; }
+    .student-card-scroll.is-scrolling .student-card-track { animation:none; }
     .student-card-group[data-scroll-copy] { display:none; }
   }
 </style>
@@ -410,7 +414,7 @@ setupClassSlider();
 
 </script>
 <script src="website-navigation.js?v=announcements-1" defer></script>
-<script type="module" src="website-public.js?v=student-slide-2"></script>
+<script type="module" src="website-public.js?v=student-scroll-1"></script>
 <script type="module" src="website-branding-public.js"></script>
 </body>
 </html>
