@@ -31,7 +31,8 @@
     <div id="editor" hidden>
       <section class="panel" aria-labelledby="branding-editor-title">
         <h2 id="branding-editor-title">Website branding and lecturer</h2>
-        <p>Update the homepage counts, lecturer profile and photos. The website and LMS sign-in share the uploaded hero photos. One uploaded hero photo stays visible with the animated rings. Upload two or three hero photos to rotate between them. The lecturer portrait is used in the hero when no hero photos are uploaded.</p>
+        <p>Update the homepage counts, lecturer profile and photos. The three hero photos also appear on the LMS sign-in page.</p>
+        <p id="branding-message" role="status"></p>
         <form id="branding-form" method="post">
           <fieldset disabled>
             <legend>Homepage counts and lecturer profile</legend>
@@ -84,9 +85,8 @@
                 </div>
               </div>
             </div>
-            <div class="actions"><button class="primary" type="submit" aria-describedby="branding-message">Save website and LMS settings</button></div>
+            <div class="actions"><button class="primary" type="submit">Save website and LMS settings</button></div>
           </fieldset>
-          <p id="branding-message" role="status" aria-live="polite"></p>
         </form>
       </section>
       <section class="panel" aria-labelledby="registration-editor-title">
@@ -188,6 +188,6 @@
       </section>
     </div>
   </main>
-  <script type="module" src="website-admin.js?v=branding-save-3"></script>
+  <script type="module" src="website-admin.js?v=branding-1"></script>
 </body>
 </html>

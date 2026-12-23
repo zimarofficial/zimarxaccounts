@@ -33,29 +33,19 @@ export function isBrandingImage(value) {
 }
 
 export async function replaceBrandingImage(element, source, alt) {
-  if (!element || !isBrandingImage(source)) return false;
+  if (!element || !isBrandingImage(source)) return;
   const loaded = new Image();
   loaded.src = source;
   try {
-    await loaded.decode();
+    await Promise.all([loaded.decode(), element.decode().catch(() => {})]);
     element.src = source;
     element.alt = alt;
-    return true;
   } catch {
-    return false;
+    // Keep the bundled image if the uploaded file cannot be decoded.
   }
 }
 
-export async function applyHeroPhotos(photos, branding) {
-  const images = [...photos];
-  const gallery = images[0]?.parentElement;
-  if (!gallery) return;
-
-  const configured = ["hero1", "hero2", "hero3"].map(key => branding[key]);
-  if (!configured.some(isBrandingImage)) configured[0] = branding.portrait;
-  const alt = branding.name + ", Accounting Lecturer";
-  const applied = await Promise.all(images.map((image, index) =>
-    replaceBrandingImage(image, configured[index], alt)));
-  images.forEach((image, index) => image.toggleAttribute("data-custom-hero", applied[index]));
-  gallery.dispatchEvent(new Event("branding-photos-ready"));
+export function applyHeroPhotos(photos, branding) {
+  return Promise.all(["hero1", "hero2", "hero3"].map((key, index) =>
+    replaceBrandingImage(photos[index], branding[key], branding.name + ", Accounting Lecturer")));
 }

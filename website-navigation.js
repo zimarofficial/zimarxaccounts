@@ -43,16 +43,58 @@ function setupScrollAnimations() {
   }
 }
 
-function setupHomepageMotion() {
+async function setupHomepageMotion() {
   const ticker = document.querySelector('.study-ticker');
   if (!ticker) return;
+
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let updateGallery = () => {};
+
   function updateTicker() {
     ticker.classList.toggle('ticker-ready', !reducedMotion.matches);
+    updateGallery();
   }
+
   reducedMotion.addEventListener('change', updateTicker);
   updateTicker();
+
+  const gallery = document.querySelector('.hero-visual');
+  if (!gallery) return;
+
+  const [first, ...extras] = gallery.querySelectorAll('.hero-photos img');
+  if (!extras.length) return;
+
+  const decoded = await Promise.allSettled(extras.map(photo => photo.decode()));
+  const photos = [first, ...extras.filter((photo, index) => decoded[index].status === 'fulfilled')];
+  if (photos.length < 2) return;
+
+  let active = 0;
+  let timer;
+
+  function showCurrentPhoto() {
+    photos.forEach((photo, position) => {
+      photo.classList.toggle('is-current', position === active);
+      photo.setAttribute('aria-hidden', String(position !== active));
+    });
+  }
+
+  updateGallery = () => {
+    clearTimeout(timer);
+    const playing = !reducedMotion.matches && !document.hidden;
+    gallery.classList.toggle('hero-gallery-playing', playing);
+    if (playing) {
+      timer = setTimeout(() => {
+        active = (active + 1) % photos.length;
+        showCurrentPhoto();
+        updateGallery();
+      }, 3000);
+    }
+  };
+
+  document.addEventListener('visibilitychange', updateGallery);
+  showCurrentPhoto();
+  updateGallery();
 }
 
 setupScrollAnimations();
-setupHomepageMotion();
+void setupHomepageMotion();

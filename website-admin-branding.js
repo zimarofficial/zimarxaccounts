@@ -58,14 +58,6 @@ export function setupBrandingEditor() {
     }
   }
 
-  form.addEventListener("invalid", event => {
-    const field = event.target;
-    const label = field.labels?.[0]?.textContent.trim() || "This field";
-    status.textContent = field.type === "number"
-      ? `${label}: enter a whole number from 0 to 999999999 using digits only.`
-      : `${label}: ${field.validationMessage}`;
-  }, true);
-
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const request = session;
@@ -101,23 +93,11 @@ export function setupBrandingEditor() {
       if (session !== request) return;
       current = { ...draft, revision: revision + 1 };
       render();
-      const heroCount = ["hero1", "hero2", "hero3"].filter(key => isBrandingImage(current[key])).length;
-      const galleryStatus = heroCount > 1
-        ? `${heroCount} uploaded hero photos will rotate.`
-        : heroCount === 1
-          ? "One uploaded hero photo will stay visible with the animated rings."
-          : "Hero uses the lecturer portrait if uploaded, or the original gallery.";
-      status.textContent = "Saved to Firebase. " + galleryStatus;
+      status.textContent = "Saved. Refresh the website homepage or LMS login to see the changes.";
     } catch (error) {
-      if (session === request) {
-        if (error.code === "permission-denied") {
-          status.textContent = "Save denied. Confirm this account has active admin access in Firebase.";
-        } else if (error.code === "unavailable" || error.code === "deadline-exceeded") {
-          status.textContent = "Firebase could not be reached. Check your connection and try Save again.";
-        } else {
-          status.textContent = error.message || "Could not save the settings. Try again.";
-        }
-      }
+      if (session === request) status.textContent = error.code
+        ? "Could not save the settings. Check the Firestore rules and your connection."
+        : error.message;
     } finally {
       if (session === request) controls.disabled = false;
     }
