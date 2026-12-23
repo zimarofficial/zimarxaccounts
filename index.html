@@ -22,6 +22,10 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Accounting With Zimar","url":"https://learnwithzimar.edu.lk/"}</script>
   <link rel="stylesheet" href="christmas.css?v=christmas-loader-1">
+<style>
+  [data-branding-loading] { opacity: 0; }
+  #lecturer-portrait:not([src]) { aspect-ratio: 1086 / 1448; }
+</style>
 </head>
 <body>
   <script src="christmas.js?v=christmas-loader-1"></script>
@@ -87,16 +91,16 @@
         <span class="portrait-orbit"></span>
       </div>
       <figure class="hero-teacher">
-        <div class="hero-photos">
+        <div class="hero-photos" data-branding-loading>
           <img class="is-current" src="zimar-portrait.jpg" width="1086" height="1448" alt="Zimar, A/L Accounting lecturer" fetchpriority="high">
           <img class="hero-photo-white" src="zimar-hero-02.jpg" width="1024" height="1536" alt="Zimar in a white shirt" aria-hidden="true" decoding="async">
           <img class="hero-photo-classroom" src="zimar-hero-03.jpg" width="1200" height="1600" alt="Zimar beside the classroom desk" aria-hidden="true" decoding="async">
         </div>
-        <figcaption><strong data-branding-text="name">Mohammedu Zimar</strong><span data-branding-text="caption">Accounting Lecturer</span></figcaption>
+        <figcaption><strong data-branding-text="name">&nbsp;</strong><span data-branding-text="caption">&nbsp;</span></figcaption>
       </figure>
       <ul class="hero-stats" aria-label="Class and channel statistics">
-        <li class="stat"><strong data-branding-text="sessions">102+</strong><span>Class sessions</span></li>
-        <li class="stat"><strong data-branding-text="subscribers">950+</strong><span>YouTube subscribers</span></li>
+        <li class="stat"><strong data-branding-text="sessions">—</strong><span>Class sessions</span></li>
+        <li class="stat"><strong data-branding-text="subscribers">—</strong><span>YouTube subscribers</span></li>
       </ul>
     </div>
   </div>
@@ -242,18 +246,18 @@
     <h2 class="section-title">Meet the Lecturer</h2>
   </div>
   <div class="lec-inner">
-    <div class="fade-up"><div class="lec-photo-frame"><img id="lecturer-portrait" src="zimar-portrait.jpg" width="1086" height="1448" alt="Zimar, Accounting Lecturer" loading="lazy"></div></div>
+    <div class="fade-up"><div class="lec-photo-frame"><img id="lecturer-portrait" data-branding-loading data-branding-fallback="zimar-portrait.jpg" width="1086" height="1448" alt="Zimar, Accounting Lecturer" loading="lazy"></div></div>
     <div class="fade-up">
-      <div class="lec-name" data-branding-text="name">Mohammedu Zimar</div>
-      <div class="lec-title" data-branding-text="title">Accounting Lecturer &amp; Educator</div>
+      <div class="lec-name" data-branding-text="name">&nbsp;</div>
+      <div class="lec-title" data-branding-text="title">&nbsp;</div>
       <div class="lec-signature">
-        <img id="lecturer-signature" src="zimar-signature.png" width="2048" height="2048" alt="Accounting with Mohammethu Zimar" loading="lazy">
+        <img id="lecturer-signature" data-branding-loading data-branding-fallback="zimar-signature.png" width="2048" height="2048" alt="Accounting with Mohammethu Zimar" loading="lazy">
       </div>
-      <p class="lec-bio" data-branding-text="bio">Passionate about making accounting simple and exam-ready. Structured theory, intensive paper practice, and dedicated revision — the goal is your success.</p>
+      <p class="lec-bio" data-branding-text="bio">&nbsp;</p>
       <div class="lec-creds">
-        <div class="cred"><div class="cred-icon">🎓</div><span data-branding-text="qualification">BSc (Hons) Business Information Systems — University of Sri Jayewardenepura</span></div>
-        <div class="cred"><div class="cred-icon">📋</div><span data-branding-text="certification">AAT Qualified</span></div>
-        <div class="cred"><div class="cred-icon">📊</div><span><span data-branding-text="subscribers">950+</span> YouTube Subscribers · <span data-branding-text="sessions">102+</span> Sessions</span></div>
+        <div class="cred"><div class="cred-icon">🎓</div><span data-branding-text="qualification">&nbsp;</span></div>
+        <div class="cred"><div class="cred-icon">📋</div><span data-branding-text="certification">&nbsp;</span></div>
+        <div class="cred"><div class="cred-icon">📊</div><span><span data-branding-text="subscribers">—</span> YouTube Subscribers · <span data-branding-text="sessions">—</span> Sessions</span></div>
       </div>
     </div>
   </div>
@@ -367,6 +371,6 @@ setupClassSlider();
 <script src="website-navigation.js?v=photos-1" defer></script>
 <script type="module" src="website-public.js?v=announcements-1"></script>
 <script type="module" src="hero-gallery.js?v=photos-1"></script>
-<script type="module" src="website-branding-public.js?v=photos-1"></script>
+<script type="module" src="website-branding-public.js?v=branding-loading-2"></script>
 </body>
 </html>
