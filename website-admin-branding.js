@@ -101,7 +101,13 @@ export function setupBrandingEditor() {
       if (session !== request) return;
       current = { ...draft, revision: revision + 1 };
       render();
-      status.textContent = "Saved to Firebase. Refresh Home or Free Classes to check the counts.";
+      const heroCount = ["hero1", "hero2", "hero3"].filter(key => isBrandingImage(current[key])).length;
+      const galleryStatus = heroCount > 1
+        ? `${heroCount} uploaded hero photos will rotate.`
+        : heroCount === 1
+          ? "One uploaded hero photo will stay visible with the animated rings."
+          : "Hero uses the lecturer portrait if uploaded, or the original gallery.";
+      status.textContent = "Saved to Firebase. " + galleryStatus;
     } catch (error) {
       if (session === request) {
         if (error.code === "permission-denied") {

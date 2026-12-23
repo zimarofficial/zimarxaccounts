@@ -20,9 +20,10 @@ for (const gallery of document.querySelectorAll(".hero-photos,.login-photos")) {
 
   function schedule() {
     clearTimeout(timer);
-    const playing = !reducedMotion.matches && !document.hidden && photos.length > 1;
+    const playing = !reducedMotion.matches && !document.hidden;
     visual?.classList.toggle(playingClass, playing);
-    if (!playing) return;
+    // Orbit motion also runs when only one photo is selected.
+    if (!playing || photos.length < 2) return;
     timer = setTimeout(() => {
       active = (active + 1) % photos.length;
       show();
