@@ -1,3 +1,4 @@
+import { setupStudentCardScroll } from "./student-card-scroll.js?v=student-scroll-1";
 import { getWebsiteItems, getWebsiteAnnouncements, safePosterImage, defaultSchedule } from "./website-content.js?v=announcements-1";
 
 function textElement(tag, className, value) {
@@ -101,10 +102,12 @@ function replaceResults(items) {
     }
     group.append(cards);
     root.append(group);
+    setupStudentCardScroll(cards, batch + " batch results");
   }
 }
 
 let selectedFeedbackBatch = "all";
+let disposeFeedbackScroll = () => {};
 
 function replaceFeedback(items) {
   const filters = document.getElementById("feedback-filters");
@@ -112,6 +115,7 @@ function replaceFeedback(items) {
   const batches = [...new Set(items.map(item => item.batch))].sort().reverse();
   if (!batches.includes(selectedFeedbackBatch)) selectedFeedbackBatch = "all";
   filters.replaceChildren();
+  disposeFeedbackScroll();
   grid.replaceChildren();
   if (!items.length) {
     grid.append(textElement("p", "", "Student feedback will be published here."));
@@ -125,6 +129,7 @@ function replaceFeedback(items) {
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
     }
+    disposeFeedbackScroll();
     grid.replaceChildren();
     for (const item of items.filter(item => batch === "all" || item.batch === batch)) {
       const card = textElement("article", "fb-card", "");
@@ -137,6 +142,7 @@ function replaceFeedback(items) {
       card.append(stars, textElement("blockquote", "fb-comment", item.comment), attribution);
       grid.append(card);
     }
+    disposeFeedbackScroll = setupStudentCardScroll(grid, "Student feedback");
   }
 
   for (const batch of ["all", ...batches]) {
